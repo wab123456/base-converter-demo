@@ -35,8 +35,8 @@
 ### 2. 运行步骤
 
 ```bash
-# 1. 克隆小组远程仓库（提交前把占位地址替换为真实仓库地址）
-git clone [GITEE_REPO_URL]
+# 1. 克隆小组远程仓库
+git clone https://github.com/wab123456/base-converter-demo.git
 
 # 2. 进入项目目录
 cd base-converter-demo
@@ -103,28 +103,28 @@ base-converter-demo/
 
 ## 六、团队分工与贡献者名单
 
-> 以下为按 6 人小组设计的角色模板。**提交前必须替换为真实姓名、学号和实际承担的任务**；4–5 人小组可合并相近角色。Git 记录、AI 记录和贡献说明必须与真实过程一致。
+> 以下为五人小组分工模板。**提交前必须替换为真实姓名、学号和实际承担的任务**。Git 记录、AI 记录和贡献说明必须与真实过程一致。
 
 | 姓名 | 学号 | 组内角色 | 主要职责与代码归属 |
 | --- | --- | --- | --- |
-| [姓名A] | [学号A] | 组长 / 项目经理（PM） | 建仓库、邀请成员、统筹进度；审核 PR、合并 main、维护 README 与交付清单 |
-| [姓名B] | [学号B] | 核心算法工程师 | `src/core.py`：输入校验、精确转换、循环检测、步骤数据；维护核心测试用例 |
-| [姓名C] | [学号C] | UI / UX 工程师 | `src/ui.py`：布局、配色、高分屏缩放、按钮状态、自动播放、行内错误提示 |
-| [姓名D] | [学号D] | 测试与质量保障（QA） | `tests/`：边界用例、随机往返测试、手工验收清单；记录缺陷与修复验证 |
-| [姓名E] | [学号E] | 技术文档与 AI 记录员 | 需求设计文档、AI 结对编程记录、演示文稿、审核意见修改记录 |
-| [姓名F] | [学号F] | 演示与媒体负责人 | 运行截图 / 演示视频、课堂演示脚本、答辩分工与彩排 |
+| 王奥博 | 2610250636 | 组长 / 项目经理（PM） | 建仓库、邀请成员、审核并合并 PR、安排真实冲突演练、检查最终交付 |
+| [组员A] | [学号A] | 核心算法负责人 | `src/core.py` 与 `tests/test_core.py`：核对算法、补充边界用例、完善步骤说明 |
+| [组员B] | [学号B] | 界面负责人 | `src/ui.py` 与 `main.py`：运行检查界面、改进交互与文案、更新运行截图 |
+| [组员C] | [学号C] | 测试与 AI 记录员 | 核心与界面测试、手工验收、`docs/test-report.md`；收集并整理 3 次真实 AI 记录 |
+| [组员D] | [学号D] | 文档与演示负责人 | README、需求设计文档与审核修改记录；准备课堂演示流程和讲解 |
 
 **协作要求**：每位成员至少拥有自己的 `feature/*` 分支、多条有意义的提交和至少一次 Pull Request；组长进行代码审查后合并。具体命令与冲突演练方案见 [docs/git-workflow.md](docs/git-workflow.md)。
 
-## 七、Git 仓库与协作记录
+## 七、GitHub 仓库与协作记录
 
-- 远程仓库：[GITEE_REPO_URL]（提交前替换为公开仓库链接，或确保已给教师访问权限）
+- 远程仓库：[https://github.com/wab123456/base-converter-demo](https://github.com/wab123456/base-converter-demo)（公开仓库）
 - 主分支：`main`，始终保持可运行
-- 主要功能分支：`docs/feature-proposal`、`feature/core-engine`、`feature/ui-layout`、`feature/tests-and-qa`、`feature/docs-and-ai-log`
-- Pull Request 列表：[PR 列表链接]（提交前替换）
-- 合并冲突记录：[冲突解决 PR / Commit 链接]（提交前替换）
+- 已建立分支：`main`（初版上传）、`docs/complete-project-setup`（补全缺失文件、更新五人分工和文档）
+- 后续功能分支：`feature/core-engine`、`feature/ui-layout`、`feature/tests-and-qa`、`feature/docs-and-ai-log` 等，由各成员按分工建立
+- Pull Request 列表：[https://github.com/wab123456/base-converter-demo/pulls](https://github.com/wab123456/base-converter-demo/pulls)
+- 合并冲突记录：待小组完成真实冲突演练后补充 PR / 提交链接
 
-> 当前文件夹是 AI 辅助生成的**可运行初版**，尚未包含真实的小组 Git 历史。分支、提交、PR、真实冲突解决与 AI 对话记录不能由模板代替，必须由小组成员在代码托管平台上实际完成并保留记录。
+> 当前仓库包含 AI 辅助生成的**可运行初版**，以及组长补全项目文件、更新五人分工与仓库地址的提交。成员功能分支、相互审查、真实冲突解决与 AI 对话记录不能由模板代替，仍需由小组成员在 GitHub 上实际完成并保留记录。
 
 ## 八、提交前检查清单
 
@@ -135,7 +135,7 @@ base-converter-demo/
 - [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果。
 - [ ] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，49 项全部通过。
 - [ ] 从远程 `main` 新克隆一份到干净目录，按本 README 的步骤重新启动并截图。
-- [ ] 开源协议、贡献者名单、截图、最终演示 PPT / 视频已齐备。
+- [ ] 开源协议、五人贡献者名单、README 运行截图已齐备（作业不要求提交 PPT 或视频）。
 
 ## 九、开源协议
 
