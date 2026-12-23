@@ -505,6 +505,16 @@ class BaseConverterApp:
         )
         self.convert_button.pack(fill=tk.X)
 
+        self.enter_hint_label = tk.Label(
+            inner,
+            text="按 Enter 也可开始转换",
+            bg=COLORS["card"],
+            fg=COLORS["muted"],
+            font=self.font(8),
+            anchor="center",
+        )
+        self.enter_hint_label.pack(fill=tk.X, pady=(self.px(3), 0))
+
         presets_box = tk.Frame(inner, bg=COLORS["card"])
         presets_box.pack(fill=tk.X, pady=(self.px(10), 0))
         tk.Label(
