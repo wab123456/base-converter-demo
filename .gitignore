@@ -1,0 +1,26 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# 测试与构建产物
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.spec
+
+# IDE 与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时文件（不要提交真实截图之外的抓屏草稿）
+*.tmp
+*.log
+
