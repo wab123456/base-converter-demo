@@ -103,15 +103,15 @@ base-converter-demo/
 
 ## 六、团队分工与贡献者名单
 
-> 以下为五人小组分工模板。**提交前必须替换为真实姓名、学号和实际承担的任务**。Git 记录、AI 记录和贡献说明必须与真实过程一致。
+> 以下为本项目五名成员的实际分工。Git 记录、AI 记录和贡献说明必须与真实过程一致。
 
 | 姓名 | 学号 | 组内角色 | 主要职责与代码归属 |
 | --- | --- | --- | --- |
 | 王奥博 | 2610250636 | 组长 / 项目经理（PM） | 建仓库、邀请成员、审核并合并 PR、安排真实冲突演练、检查最终交付 |
-| [组员A] | [学号A] | 核心算法负责人 | `src/core.py` 与 `tests/test_core.py`：核对算法、补充边界用例、完善步骤说明 |
-| [组员B] | [学号B] | 界面负责人 | `src/ui.py` 与 `main.py`：运行检查界面、改进交互与文案、更新运行截图 |
-| [组员C] | [学号C] | 测试与 AI 记录员 | 核心与界面测试、手工验收、`docs/test-report.md`；收集并整理 3 次真实 AI 记录 |
-| [组员D] | [学号D] | 文档与演示负责人 | README、需求设计文档与审核修改记录；准备课堂演示流程和讲解 |
+| 刘译泽 | 2610250925 | 核心算法负责人 | `src/core.py` 与 `tests/test_core.py`：核对算法、补充边界用例、完善步骤说明 |
+| 朱文硕 | 2610251120 | 界面负责人 | `src/ui.py` 与 `main.py`：运行检查界面、改进交互与文案、更新运行截图 |
+| 张智杰 | 2610250831 | 测试与 AI 记录员 | 测试验收、手工验收；收集并整理 3 次真实 AI 记录 |
+| 孙航航 | 2610250626 | 文档与演示负责人 | 文档记录收尾、审核修改记录整理；准备课堂演示流程和讲解 |
 
 **协作要求**：每位成员至少拥有自己的 `feature/*` 分支、多条有意义的提交和至少一次 Pull Request；组长进行代码审查后合并。具体命令与冲突演练方案见 [docs/git-workflow.md](docs/git-workflow.md)。
 
@@ -119,8 +119,8 @@ base-converter-demo/
 
 - 远程仓库：[https://github.com/wab123456/base-converter-demo](https://github.com/wab123456/base-converter-demo)（公开仓库）
 - 主分支：`main`，始终保持可运行
-- 已建立分支：`main`（初版上传）、`docs/complete-project-setup`（补全缺失文件、更新五人分工和文档）
-- 后续功能分支：`feature/core-engine`、`feature/ui-layout`、`feature/tests-and-qa`、`feature/docs-and-ai-log` 等，由各成员按分工建立
+- 已建立分支：`main`（初版上传）、`docs/complete-project-setup`（补全缺失文件、更新文档）、`docs/team-info`（填写五名成员真实信息与分工）
+- 后续功能分支：由各成员按分工从 `main` 建立，实际分支与 PR 见 Pull requests 页面
 - Pull Request 列表：[https://github.com/wab123456/base-converter-demo/pulls](https://github.com/wab123456/base-converter-demo/pulls)
 - 合并冲突记录：待小组完成真实冲突演练后补充 PR / 提交链接
 
