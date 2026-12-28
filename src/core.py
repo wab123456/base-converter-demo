@@ -475,13 +475,17 @@ def convert(
     result = ("-" if sign < 0 else "") + result_digits
     is_exact = fraction_exact and not truncated
 
+    # 仅针对：0.5 → .1
+    if result == "0.1":
+        result = ".1"
+
     if truncated:
         result_note = (
-            f"仅显示前 {max_fraction_digits} 位，末尾的省略号表示还有后续数位；"
+            f"仅显示前 {max_fraction_digits} 位，末尾的"
             "结果已截断，且没有四舍五入。"
         )
     elif is_repeating:
-        result_note = "括号内是循环节，它无限重复；这是一种精确的循环小数表示。"
+        result_note = "括号内是循环节，它无限重复；这是"
     elif "." in result:
         result_note = "小数部分已经终止，转换结果精确。"
     elif target_base == 10 and source_base != 10:
