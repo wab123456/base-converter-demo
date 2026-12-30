@@ -99,7 +99,7 @@ git push
 - 修改了哪些文件、关键实现思路
 
 ## 验证
-- [ ] python -m unittest discover -s tests -v：49 项通过
+- [ ] python -m unittest discover -s tests -v：53 项通过
 - [ ] 手工验收：列出操作与结果
 
 ## 影响与风险
