@@ -91,7 +91,7 @@ class BaseConverterApp:
 
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("进位制转换可视化演示器 · 计算机基础研讨")
+        self.root.title("进位制转换可视化演示器 · 2班12组 计算机基础研讨")
         self.root.configure(bg=COLORS["bg"])
 
         # 按系统 DPI 缩放间距和控件尺寸；字体由 Tk 根据 DPI 自动缩放。
