@@ -4,6 +4,14 @@
 >
 > **说明**：本文件记录小组成员在真实开发过程中向 AI 提问的 3 则代表性记录，包含实际提示词、AI 原始输出或原始存档、人工核对 / 修改与验证证据；对执行过程中与原计划不一致的地方如实说明，不虚构分支或 PR。
 
+### 三条记录来源一览（区分原始存档与补做）
+
+| 记录 | 主题 | 提示词来源 | AI 输出 / 证据 | 人工介入与验证 |
+| --- | --- | --- | --- | --- |
+| 记录一 | 需求确定与项目初版生成 | 小组成员真实原始提示词（原文见下） | AI 实际生成的初版工程代码已存档于仓库（正文按交付内容归纳，不伪称逐字聊天记录） | 核对作业要求，改为五人真实分工，删除 PPT/视频等模板要求，补全网页上传缺失文件 |
+| 记录二 | 界面交互优化与 AI 总结纠错 | 朱文硕原始提示词（[1-prompt.md](docs/evidence/ui-enter-hint/1-prompt.md)） | MiMoCode 原始任务总结、代码差异与截图（[docs/evidence/ui-enter-hint/](docs/evidence/ui-enter-hint/)） | 组长逐行审查；人工发现并纠正“核心 38 + 界面 11”的测试分类低级错误为 39 + 10；PR #4 已合并 |
+| 记录三 | 测试验收与 AI 记录整理 | 原始第三次提示词缺失；2026-12-30 由 AI 编码代理在 DeepSeek 会话中**真实补做**的提问（明确标注补做，非原始记录） | 补做回答全文（[redo-deepseek-response.md](docs/evidence/ai-log-3/redo-deepseek-response.md)）+ 本人实际 53 项测试原始输出 + 28 张真实窗口手工验收截图 | 不把清单当结论；逐项实际运行/操作核对，纠正旧清单把负小数当非法等不符项；旧豆包材料仅留档不冒充原始；原始记录如实写“缺失” |
+
 ## 一、记录一：需求确定与项目初版生成
 
 ### 1. 背景与目标
@@ -135,7 +143,7 @@ AI 给出的代码差异原文见 [docs/evidence/ui-enter-hint/3-changes.md](doc
 | 检查项 | 补做回答的建议 / 旧版问题 | 本次实际核对与处理 | 依据 |
 | --- | --- | --- | --- |
 | 原始记录与补做 | 原始材料找不到就写“原始记录缺失”；补做必须标“补做”；不能冒充原始记录 | 明确写原始记录缺失；旧版豆包截图移入 legacy 仅留存，不作为原始或本次补做；本次真正生成了 DeepSeek 补做问答并逐字归档 | 上节；[redo-deepseek-prompt.txt](docs/evidence/ai-log-3/redo-deepseek-prompt.txt)、[redo-deepseek-response.md](docs/evidence/ai-log-3/redo-deepseek-response.md) |
-| 自动化测试是否通过 | 必须本人运行并保留完整输出、退出码、耗时与通过/失败/跳过数，不能猜 | 本人实际执行，退出码 0，`Ran 53 tests in 2.806s`，`OK`，53 项通过、0 失败、0 跳过；不照抄旧日志的 1.778s 等旧数值 | [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt) |
+| 自动化测试是否通过 | 必须本人运行并保留完整输出、退出码、耗时与通过/失败/跳过数，不能猜 | 本人实际执行，退出码 0，`Ran 53 tests in 2.916s`，`OK`，53 项通过、0 失败、0 跳过；不照抄旧日志的 1.778s、2.806s 等旧数值 | [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt) |
 | 整数与进制 | 覆盖 2/8/10/16 进制、0、正负数、大整数与十六进制大小写 | 本人手工实测 1011₂→11₁₀、255₁₀→11111111₂、255₁₀→FF₁₆、255₁₀→377₈，结果与步骤均正确；负数/大整数的自动化用例本次 53 项中通过（未把未手工点的项目写成手工观察） | [manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md) 第 1 节及截图 01、03–06 |
 | 小数与循环/截断 | 覆盖有限小数、循环小数、较长小数；确认循环节与截断提示 | 本人手工实测 11.625₁₀→1011.101₂、0.1₁₀→0.0(0011)₂ 标出循环节、30 个 3 的长小数显示 `0.010101010101…` 且注明“截断显示 · 未四舍五入” | 同上第 2 节及截图 02、07、08 |
 | 非法输入与恢复 | 空串/越界数字/多小数点等应不崩溃、提示原因、禁用操作、修正后可恢复 | 本人手工输入二进制 `102` 与十进制 `1.2.3`，均出现行内中文原因、结果“输入有误”、步骤 0/0、操作按钮禁用；改回 `101` 后重新转换得 5。另观察到编辑时行内红字先消失，右侧旧错误区要到重新转换才刷新，已如实记录 | 同上第 3 节及截图 09、10a、10b、11 |
@@ -149,19 +157,19 @@ AI 给出的代码差异原文见 [docs/evidence/ui-enter-hint/3-changes.md](doc
 - **执行者**：本次任务的 AI 编码代理（本人）；在干净克隆的 `docs/qa-ai-evidence` 分支（提交 `00d7f0b`，代码与 `main` 一致）运行。
 - **命令**：在项目根目录执行 `python -m unittest discover -s tests -v`。
 - **环境**：Windows，Python 3.12.10（官方安装包，Tk 8.6）；命令中的 `python` 即该解释器。
-- **时间**：开始 `2026-12-30 23:14:25 +08:00`，结束 `2026-12-30 23:14:28 +08:00`；测试框架自报 **`Ran 53 tests in 2.806s`**，外层计时（含解释器启动与输出重定向）**3.210 秒**。
+- **时间**：开始 `2026-12-30 23:37:52 +08:00`，结束 `2026-12-30 23:37:55 +08:00`；测试框架自报 **`Ran 53 tests in 2.916s`**，外层计时（含解释器启动与输出重定向）**3.230 秒**。
 - **退出码**：`0`。
 - **结果**：**53 项全部通过，0 失败，0 跳过**；按原始输出中的测试类名统计为核心算法 `test_core` 43 项、Tkinter 界面冒烟 `test_ui` 10 项。
 - **原始输出**：完整逐字终端输出（含每一项 `... ok` 与测试内中文 docstring）见 [docs/evidence/ai-log-3/unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)。关键尾行：
 
 ```text
 ----------------------------------------------------------------------
-Ran 53 tests in 2.806s
+Ran 53 tests in 2.916s
 
 OK
 ```
 
-说明：该日志是本次 23:14 实际运行的新输出，已覆盖上一版 22:49 的旧日志；旧日志中的 `1.778s` 不作为本次结果。测试中界面冒烟用例在隐藏 Tk 窗口调用真实控件，不是只检查静态代码。
+说明：该日志是本次在 `feature/qa-ai-log` 工作树 23:37 实际复跑的新输出，已覆盖上一轮 23:14 以及上一版 22:49 的旧日志；旧日志中的 `1.778s`、`2.806s` 不作为本次结果。测试中界面冒烟用例在隐藏 Tk 窗口调用真实控件，不是只检查静态代码。
 
 ### 6. 本人实际手工界面验收结果
 
@@ -183,7 +191,7 @@ OK
 
 - **原始记录**：缺失；已如实写明，未让豆包补写或冒充原始记录。
 - **本次补做对话**：由本次任务执行者（AI 编码代理）在 DeepSeek Harness 当前会话实际提问并保存模型真实回答；[redo-deepseek-prompt.txt](docs/evidence/ai-log-3/redo-deepseek-prompt.txt)、[redo-deepseek-response.md](docs/evidence/ai-log-3/redo-deepseek-response.md)、[redo-deepseek-metadata.txt](docs/evidence/ai-log-3/redo-deepseek-metadata.txt)。未使用豆包。
-- **本次自动化测试**：AI 编码代理本人执行，[unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)（53 项通过，2.806s，退出码 0，2026-12-30 23:14:25–23:14:28）。
+- **本次自动化测试**：AI 编码代理本人执行，[unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)（53 项通过，2.916s，退出码 0，2026-12-30 23:37:52–23:37:55）。
 - **本次手工验收**：[manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md) 与 [manual/](docs/evidence/ai-log-3/manual/) 下 28 张真实窗口截图及 [manual-screenshots-sha256.txt](docs/evidence/ai-log-3/manual-screenshots-sha256.txt)。
 - **证据目录总说明与哈希**：[docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)、[sha256-manifest.txt](docs/evidence/ai-log-3/sha256-manifest.txt)。
 - **旧版留存**：[legacy-doubao-redo/](docs/evidence/ai-log-3/legacy-doubao-redo/)（旧豆包截图/转写，前人提供，非原始、非本次补做）、[legacy-automated-probe/](docs/evidence/ai-log-3/legacy-automated-probe/)（旧程序化探针，非手工验收）。

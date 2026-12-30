@@ -16,7 +16,7 @@
 
 ## 3. 本次本人实际执行的结果
 
-- [unittest-output.txt](unittest-output.txt)：2026-12-30 23:14:25–23:14:28 +08:00 由本人执行 `python -m unittest discover -s tests -v` 的完整原始输出，退出码 0，`Ran 53 tests in 2.806s`，`OK`（43 项核心 + 10 项界面，无失败、无跳过）；外层含启动耗时 3.210 秒。
+- [unittest-output.txt](unittest-output.txt)：2026-12-30 23:37:52–23:37:55 +08:00 由本人在 `feature/qa-ai-log` 工作树执行 `python -m unittest discover -s tests -v` 的完整原始输出，退出码 0，`Ran 53 tests in 2.916s`，`OK`（43 项核心 + 10 项界面，无失败、无跳过）；外层含启动耗时 3.230 秒。
 - [manual-acceptance.md](manual-acceptance.md)：本人启动真实 Tkinter 窗口，用真实鼠标/键盘事件逐项操作并记录的手工验收结果。
 - [manual/](manual/)：手工验收的 28 张真实窗口截图（01–25，含 10a/10b、12a/12b、13a/13b 对照）。
 - [manual-screenshots-sha256.txt](manual-screenshots-sha256.txt)：上述截图 SHA-256。

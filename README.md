@@ -158,7 +158,7 @@ base-converter-demo/
 - **冲突演练（尚未完成）**：两位成员从同一 `main` 起点修改同一行、触发冲突后协商解决、回归测试并保留记录（冲突标记 / PR 讨论 / 解决提交）的步骤与证据清单，见 [docs/git-workflow.md](docs/git-workflow.md) 第六步「真实合并冲突演练」。截至 2026-12-30，仓库尚无真实冲突解决提交或对应 PR 讨论；以上是**方案，不是完成记录**，需组长与朱文硕实际执行并补留痕。
 - **界面改动的审查与合并**：[PR #4](https://github.com/wab123456/base-converter-demo/pull/4) 由组长提交 Approve 审查意见后合并，合并提交 `b5273ed`；审查确认未改动保留给冲突演练的窗口标题行，分支代码测试全部通过。
 - **核心测试分支的集成复核与回归修复**：[PR #6](https://github.com/wab123456/base-converter-demo/pull/6) 合并提交 `7f61fdf`，虽然当时 53 项测试通过，但组长复核发现其中夹带了把规范结果 `0.1` 改成 `.1`、截断提示文案、弱化原测试等问题，且原测试期望被改为迎合实现。后续 [PR #8](https://github.com/wab123456/base-converter-demo/pull/8) 回退这些回归，保留 4 个有效新增测试并修正其期望值，恢复规范输出 `0.1` 与完整文案，全套仍为 53 项并通过。
-- **文档与 AI 记录的复核**：[PR #7](https://github.com/wab123456/base-converter-demo/pull/7) 的 53 项计数经复核无误（合并提交 `b4d06fb`）；其“所有改动均经 PR / 受保护主线 / 冲突记录”的表述不准确，已由 PR #8 校正。记录三的原始第三次对话仍未找回，已如实标注“原始记录缺失”。上一版 [PR #14](https://github.com/wab123456/base-converter-demo/pull/14) 归档的是张智杰此前提供的豆包手机截图与程序化控件回调探针，不等同于原始记录，也不能代替本人逐项手工操作，验收未通过。2026-12-30 23:14–23:24 由本次任务的 AI 编码代理本人实际重跑 `python -m unittest discover -s tests -v`（53 项通过，2.806 秒，退出码 0），并在真实 Tkinter 窗口逐项完成整数、小数与循环节、非法输入、Enter、步骤回放、调速与自动播放/暂停验收，留存 28 张真实截图；另在 DeepSeek 当前会话真实生成一份明确标为“补做”的问答。旧豆包材料与旧探针移至 `legacy-*` 仅作历史留存，详见 [AI_Prompts_Log.md](AI_Prompts_Log.md) 与 [docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)。本次重做材料与证据通过 [PR #15](https://github.com/wab123456/base-converter-demo/pull/15) 提交（open，待组长核对后决定是否合并）。
+- **文档与 AI 记录的复核**：[PR #7](https://github.com/wab123456/base-converter-demo/pull/7) 的 53 项计数经复核无误（合并提交 `b4d06fb`）；其“所有改动均经 PR / 受保护主线 / 冲突记录”的表述不准确，已由 PR #8 校正。记录三的原始第三次对话仍未找回，已如实标注“原始记录缺失”。上一版 [PR #14](https://github.com/wab123456/base-converter-demo/pull/14) 归档的是张智杰此前提供的豆包手机截图与程序化控件回调探针，不等同于原始记录，也不能代替本人逐项手工操作，验收未通过。2026-12-30 由本次任务的 AI 编码代理本人实际执行 `python -m unittest discover -s tests -v`（最新复跑 23:37:52–23:37:55：53 项通过，2.916 秒，退出码 0），并在 23:16–23:24 的真实 Tkinter 窗口逐项完成整数、小数与循环节、非法输入、Enter、步骤回放、调速与自动播放/暂停验收，留存 28 张真实截图；另在 DeepSeek 当前会话真实生成一份明确标为“补做”的问答。旧豆包材料与旧探针移至 `legacy-*` 仅作历史留存，详见 [AI_Prompts_Log.md](AI_Prompts_Log.md) 与 [docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)。本次重做材料与证据通过 [PR #15](https://github.com/wab123456/base-converter-demo/pull/15) 提交（open，待组长核对后决定是否合并）。
 
 ## 八、提交前检查清单
 
@@ -167,7 +167,7 @@ base-converter-demo/
 - [ ] 每位成员都有真实的 `feature/*` 分支、提交记录和 PR；组长完成了至少一次正式的代码审查（Code Review）。
 - [ ] 真实发生并解决过一次合并冲突，保留了冲突标记 / PR 讨论 / 解决提交与测试通过记录。
 - [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果。现有 3 则中，记录一、二有原始材料；记录三的原始对话未找回，已如实写明“原始记录缺失”，并另行归档本次真实 DeepSeek 补做问答（明确标注补做、非原始）、本人实际运行测试输出与 28 张手工验收真实截图；不把补做材料当成原始记录，因此保留未勾选。
-- [x] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过（2026-12-30 23:14:25–23:14:28 本人实际复跑：`Ran 53 tests in 2.806s`，退出码 0，原始输出见 [docs/evidence/ai-log-3/unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)）。
+- [x] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过（2026-12-30 23:37:52–23:37:55 本人实际复跑：`Ran 53 tests in 2.916s`，退出码 0，原始输出见 [docs/evidence/ai-log-3/unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)）。
 - [ ] 从远程 `main` 新克隆一份到干净目录，按本 README 的步骤重新启动并截图。
 - [ ] 开源协议、五人贡献者名单、README 运行截图已齐备（作业不要求提交 PPT 或视频）。
 

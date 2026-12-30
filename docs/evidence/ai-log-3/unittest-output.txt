@@ -1,14 +1,14 @@
-﻿# 记录三：本人实际运行的自动化测试原始输出
+﻿# 记录三：本人实际运行的自动化测试原始输出（feature/qa-ai-log 分支复跑）
 # 命令：python -m unittest discover -s tests -v
 # 执行者：本次任务的 AI 编码代理（本人实际执行，非转发给豆包，非照抄旧日志）
 # 工作目录：C:\Users\86396\Documents\deepseek-harness\default-workspace\base-converter-demo
-# 代码版本：git HEAD 00d7f0b（docs/qa-ai-evidence），测试文件与 main 一致
+# 代码版本：分支 feature/qa-ai-log（当前提交基于 main f38a697 的文档证据提交；仅 docs 与 README 改动，程序代码与 main 完全一致）
 # Python：Python 3.12.10
-# 开始时间：2026-12-30 23:14:25 +08:00
-# 结束时间：2026-12-30 23:14:28 +08:00
+# 开始时间：2026-12-30 23:37:52 +08:00
+# 结束时间：2026-12-30 23:37:55 +08:00
 # 进程退出码：0
-# 测试框架自报：Ran 53 tests in 2.806s
-# 外层计时（含进程启动与输出重定向）：3.210 秒
+# 测试框架自报：Ran 53 tests in 2.916s
+# 外层计时（含进程启动与输出重定向）：3.230 秒
 # 结果：OK；53 项全部通过，无失败、无跳过（43 项核心 + 10 项 Tkinter 界面冒烟，按测试类方法名统计）
 # 以下为原始输出逐字保留：
 test_binary_to_decimal_with_fraction (test_core.TestIntegerConversions.test_binary_to_decimal_with_fraction) ... ok
@@ -70,7 +70,7 @@ test_repeating_decimal_preset_and_cycle_step (test_ui.TestUISmoke.test_repeating
 test_swap_bases_keeps_input_and_converts (test_ui.TestUISmoke.test_swap_bases_keeps_input_and_converts) ... ok
 
 ----------------------------------------------------------------------
-Ran 53 tests in 2.806s
+Ran 53 tests in 2.916s
 
 OK
 
