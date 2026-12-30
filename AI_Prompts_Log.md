@@ -187,7 +187,7 @@ OK
 - **本次手工验收**：[manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md) 与 [manual/](docs/evidence/ai-log-3/manual/) 下 28 张真实窗口截图及 [manual-screenshots-sha256.txt](docs/evidence/ai-log-3/manual-screenshots-sha256.txt)。
 - **证据目录总说明与哈希**：[docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)、[sha256-manifest.txt](docs/evidence/ai-log-3/sha256-manifest.txt)。
 - **旧版留存**：[legacy-doubao-redo/](docs/evidence/ai-log-3/legacy-doubao-redo/)（旧豆包截图/转写，前人提供，非原始、非本次补做）、[legacy-automated-probe/](docs/evidence/ai-log-3/legacy-automated-probe/)（旧程序化探针，非手工验收）。
-- **分支与提交流程**：材料补齐后提交到 `docs/qa-ai-evidence` 分支并向 `main` 正式创建 Pull Request；PR 编号与状态以 GitHub 实际记录为准（不在合并前预写“已合并”）。本次提交账号为仓库协作者 `zzj2610250831`（张智杰的 GitHub 账号，由现有已登录会话授权提交）；材料执行者与账号归属已在上面分别说明，不把 AI 执行写成张智杰本人手工操作。
+- **分支与提交流程**：材料补齐后已提交到 `docs/qa-ai-evidence` 分支（首个提交 `1f29423`，作者为仓库协作者 `zzj2610250831`，即现有已登录的张智杰 GitHub 账号）并向 `main` 正式创建 [PR #15](https://github.com/wab123456/base-converter-demo/pull/15)，状态以 GitHub 实际记录为准；截至本记录更新时 PR #15 为 open、待组长核对审核，未自行合并、不预写“已合并”。材料执行者为 AI 编码代理，与提交账号归属已分别说明，不把 AI 执行写成张智杰本人手工操作。
 
 ## 四、小组复盘
 
