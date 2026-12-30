@@ -108,82 +108,90 @@ AI 给出的代码差异原文见 [docs/evidence/ui-enter-hint/3-changes.md](doc
 
 ### 1. 背景与目标
 
-记录三原分工由张智杰负责测试验收、手工验收和 AI 记录整理，目标是确认进制转换核心算法与 Tkinter 界面行为，并把第三则 AI 结对记录补充完整。记录必须区分“原始材料”“真实补做材料”和“实际验证结果”，不能把模板或推测写成原始 AI 输出。
+记录三原分工由张智杰负责测试验收、手工验收和 AI 记录整理，目标是确认进制转换核心算法与 Tkinter 界面行为，并把第三则 AI 结对记录补充完整。记录必须区分“原始材料”“补做材料”和“实际验证结果”，不能把模板、旧清单或推测写成原始 AI 输出，也不能由 AI 代替执行者声称“已经测过”。
 
-### 2. 原始材料状态、真实补做与本轮整理
+### 2. 原始记录状态与旧版遗留材料
 
-- **原始第三次对话未找回**：现有材料中仍没有它的原始提示词、完整回答截图或逐字稿，因此不虚构、不回填所谓“原始回答”。
-- **张智杰进行了真实补做对话**：2026-12-30 22:08–22:09，张智杰在手机豆包 App 中实际询问“怎么做测试和手工验收”，得到一份检查清单，并提供了 7 张回答界面截图。回答开头明确写着“这是一次补做对话，用于补充记录三证据，不是对原始对话的复原”。它是真实的补充材料，但不能冒充或替代原始第三次对话。
-- **初稿的问题**：张智杰于 2026-12-30 21:53、21:55 通过 GitHub 网页向分支 `docs/qa-ai-evidence` 提交了 `196e112`、`14b6e5c`。两次提交只是把待填模板、AI 给出的整理步骤和未闭合代码块贴入 `AI_Prompts_Log.md`，没有附任何截图或终端结果；这些草稿不作为 AI 原始回答，也不合并到 `main`。
-- **本轮整理**：2026-12-30 晚，组长王奥博协助复核，在最新代码上实际复跑自动化测试并运行界面回调检查，删除未填占位、错误指令和破损代码块，归档张智杰提供的 7 张截图及提示词，并据实际结果重写本节。测试与界面检查的执行者为组长（协助复核），材料提供者为张智杰；以下不把它表述为张智杰本人独立执行的实测。
+- **原始记录缺失**：本次重新检查了仓库当前工作区、所有本地/远程分支、`AI_Prompts_Log.md` 的 Git 历史以及本机工作目录，均未找到第三次原始对话的提示词、完整回答或截图。早期通过网页直接提交到 `main` 的 `3890d96`、`a6a959d` 只是文字稿；`docs/qa-ai-evidence` 上张智杰提交的 `196e112`、`14b6e5c` 是未填写的模板和待办步骤，不能当作原始 AI 回答；提交 `00d7f0b`（PR #14）补齐的上一版材料也不是本次验收所依据的原始记录。**因此本节明确写“原始记录缺失”，不虚构、不回填。**
+- **旧版豆包材料**：提交 `00d7f0b` 曾归档张智杰提供的 7 张豆包手机截图及文字转写，放在本分支原 `redo-*` 路径。它们由前人提供，本次执行者未参与，不能独立核验，也不是原始第三次对话。本次已将这 10 个历史文件原样移到 [docs/evidence/ai-log-3/legacy-doubao-redo/](docs/evidence/ai-log-3/legacy-doubao-redo/)，不删除但**不再作为记录三的补做对话或验收依据**。
+- **上一版程序化探针**：提交 `00d7f0b` 的 `interface-acceptance-probe.py` 与其输出是直接调用 Tkinter 对象/回调的程序化检查，不是人工操作，上一版日志也已注明“不是人工鼠标逐项点测”。本次将其原样移到 [docs/evidence/ai-log-3/legacy-automated-probe/](docs/evidence/ai-log-3/legacy-automated-probe/)，不再充当记录三的界面验收结果。
+- **本次执行原则**：测试由本次任务的 AI 编码代理本人在真实环境运行；界面验收由本人在真实运行的窗口中逐项点击/键入/按键/拖动完成；AI 只生成检查清单，不把清单当成通过结论。本次**没有使用豆包**，没有让豆包补写回答、编造测试结果或冒充原始记录。
 
-### 3. 补充对话的提示词（原文）
+### 3. 本次真实补做对话（明确为补做，不是原始记录）
 
-> 我在做 Python 的进位制转换可视化项目，怎么做测试和手工验收？请给我一份检查清单。
-
-来源说明：提示词原文由张智杰提供；7 张截图只包含豆包回答界面，没有拍到用户提示词气泡，因此文字来源与图片证据分开记录。完整提示词存档见 [redo-prompt.txt](docs/evidence/ai-log-3/redo-prompt.txt)。
-
-### 4. AI 输出（补做对话，截图转写）
-
-豆包回答标题为《Python 进位制转换可视化项目：测试与手工验收清单》。它先声明这是补做对话，随后给出：自动化测试命令与运行后检查项；整数、有限小数、循环小数及非法输入检查示例；Enter、按钮、步骤切换、自动播放、暂停/调速、表格跳转等界面交互检查项；建议的手工验收顺序；最后一张“记录验收结果”表格。它不是针对本仓库源码逐行的审计结论，而是一般性清单，部分项目和本项目的实际实现不同，必须人工核对。
-
-- 原始截图：张智杰手机截图共 7 张，按原顺序归档为 [redo-screenshot-01.jpg](docs/evidence/ai-log-3/redo-screenshot-01.jpg) 至 [redo-screenshot-07.jpg](docs/evidence/ai-log-3/redo-screenshot-07.jpg)；原始文件 SHA-256 见 [screenshots-sha256.txt](docs/evidence/ai-log-3/screenshots-sha256.txt)。
-- 可见文字转写：[redo-response.md](docs/evidence/ai-log-3/redo-response.md)。手机滚动截图存在上下缘截断、相邻重叠和悬浮按钮遮挡；转写只记录可见内容并逐处标注，缺失的尾部、被遮挡的表行不猜测补写，因此该文件不是完整逐字稿，原始截图优先。
-- 证据限制：手机时间显示 22:08–22:09；截图未显示豆包账号名，本记录不推测账号身份。提示词是张智杰另行提供的文字；回答截图从标题开始，但底部只到“上一步、下一步”验收表行附近，后续未提供。
-
-### 5. 人工分析与修改
-
-| 检查项 | AI 建议 / 初稿内容 | 人工核对、采纳与实际处理 | 依据 |
-| --- | --- | --- | --- |
-| 原始材料与模板 | 初稿把“重新进行真实对话”写成待填占位，并附“跑测试、保存结果、提交推送、创建 PR”等通用步骤 | **不采纳为原始输出**。保留“原始材料未找回”的事实；仅有真实补做截图后才记录第 4 节，并清除所有占位、破损代码块和混杂的 AI 操作指令 | 提交 `196e112`、`14b6e5c`；本文件当前修订 |
-| 自动化测试命令 | 在项目根目录运行 `python -m unittest discover -s tests -v`，记录真实通过数，失败时保留信息 | **采纳并执行**。本机 `python` 可用，无须改用 `py`。2026-12-30 22:49 复跑退出码 0，53 项全部通过；不直接照抄 AI 的预期数量 | [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt) |
-| `-0.1` 是否非法 | 把“负数小数，如 `-0.1`”列在“四、非法输入检查” | **不采纳该归类**。程序实际接受 `-0.1` 并精确给出二进制 `-0.0(0011)`，标记为循环小数；负数小数不是非法输入，应作为有效负数循环小数验收。真正非法示例包括二进制输入 `2`、八进制输入 `8`、空串等 | [interface-acceptance-output.txt](docs/evidence/ai-log-3/interface-acceptance-output.txt) 的 `-0.1` 与非法输入段 |
-| 非法输入与恢复 | 要求程序不崩溃、提示明确指出不合法、错误后不能开始转换、修正后可重新转换 | **核对符合**。二进制输入 `2` 时结果卡显示“输入有误”，提示“字符‘2’不是合法的 2 进制数字；2 进制可用字符为 0、1。”，步骤清空，上一步、下一步、自动播放、回到开头、复制均禁用；编辑为 `101` 后错误提示收起，重新转换得 `5` | 同上，`invalid / boundary inputs`、`recovery after invalid input` 段；[tests/test_ui.py](tests/test_ui.py) |
-| 整数与进制 | 建议覆盖 `0`、`1`、`255`、`1024`、较大整数、负数、四种进制、十六进制大小写 | **采纳并程序化复核**。实际输出含 `255→11111111₂`、`1024→10000000000₂`、`18446744073709551615→FFFFFFFFFFFFFFFF₁₆`、`-255→-11111111₂`、`255→377₈`、`FF→11111111₂`、`1a` 与 `1A` 十进制均为 `26`、`a.8→1010.1₂` | [acceptance-output](docs/evidence/ai-log-3/interface-acceptance-output.txt) 的 `integer and base conversion` 段 |
-| 小数与循环/截断 | 建议覆盖 `0.5`、`0.25`、`0.1`、`1011.101₂`、`1.875` 和较长小数 | **采纳并程序化复核**。`0.5→0.1₂`、`0.25→0.01₂`、`0.1→0.0(0011)₂`（标出循环节 `0011`，精确且未截断）、`1011.101₂→11.625`、`1.875→1.111₂`；长小数 `0.333333333333333333333333333333` 十进制转二进制得 `0.010101010101…`，明确提示“截断显示 · 未四舍五入”，并非无限等待 | 同上，`finite and repeating fractions` 段 |
-| 界面按钮与交互 | 建议检查 Enter、开始按钮、防止重复提交、上/下一步、自动播放、暂停/继续、调速、表格跳转与边界状态 | **部分对应，按实际实现核对**。Enter 回调与“开始转换”按钮命令分别把输入 `111`、`101` 转为 `7`、`5`；步骤从 0 开始上一步禁用，下一步到末步后下一步禁用、按钮显示“重新播放”。项目只有一个自动播放按钮：播放时显示“暂停播放”，暂停后显示“自动播放”，再次按从原步骤继续；另有 0.3–2.0 秒节奏滑块，间隔按滑块秒数调度，并非独立的“播放/暂停/继续”三个按钮。转换同步立即完成，自动播放中再次点击开始转换会取消待执行定时任务并重置到首步，不出现多个任务叠加 | 同上，`step navigation`、`Enter key binding`、`auto-play pause/resume and speed`、`repeat conversion while auto-playing` 段；[src/ui.py](src/ui.py) |
-| 重新启动 | 建议关闭再打开，确认可正常启动 | **程序化复核通过**。销毁首实例后重新创建 Tk 应用实例，初始结果卡为 `11.625`、输入为预设 `1011.101`、窗口标题为“进位制转换可视化演示器 · 2班12组 计算机基础研讨”；未进行人工鼠标逐项点测 | 同上最后的 `close and recreate` 段 |
-
-人工结论：补做回答的清单覆盖自动化测试、核心功能和大部分界面回归点，可用于验收；但它是一般建议，不能直接证明本项目通过，也不能把其中所有项目都当作已实现功能。例如项目没有独立“继续”按钮，`-0.1` 也不属于非法输入。验收记录只写下面实际运行观察到的结果。
-
-### 6. 实际自动化测试结果
-
-在项目根目录执行 `python -m unittest discover -s tests -v`。完整原始终端输出见 [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)。
+- **性质**：补做对话（redo），用于补足记录三，不是缺失的原始第三次对话，也不能替代原始记录。
+- **发起与回答**：由本次任务执行者（AI 编码代理）在本次 DeepSeek Harness 会话（`session-67235bf3-17ea-4c77-aae8-595ecf6239f1`）中向当前会话模型（界面标识为 DeepSeek-V4.1-Flash High）提出下列问题，并保存模型实际生成的回答；时间为 2026-12-30 23:25 左右（UTC+8）。完整来源说明见 [redo-deepseek-metadata.txt](docs/evidence/ai-log-3/redo-deepseek-metadata.txt)。
+- **提问原文**（[redo-deepseek-prompt.txt](docs/evidence/ai-log-3/redo-deepseek-prompt.txt)）：
 
 ```text
-Ran 53 tests in 1.778s
+我在做 Python/Tkinter 的进位制转换可视化项目（base-converter-demo）的测试验收与记录整理。请针对这类项目给出一份自动化测试与手工验收检查清单：要覆盖整数转换、小数与循环节、非法输入、Enter 转换、步骤回放和调速；同时说明哪些结果不能由 AI 代猜、必须由执行者实际运行后填写。
+```
+
+- **回答原文**：完整内容见 [redo-deepseek-response.md](docs/evidence/ai-log-3/redo-deepseek-response.md)。回答是一份通用检查清单，开头即声明“它只是检查项，不代表你的项目已经通过”，分别列出自动化测试要保留真实输出与退出码、六类手工验收项目、以及哪些结果不能由 AI 代猜或代填（测试通过数与耗时、界面真实显示、原始记录、与源码不一致的预期、分支/PR 状态）。它没有声称本项目已通过，也没有写入任何伪造的测试数值。
+- **证据形式与限制**：本次补做只有本次会话的真实提问与真实回答文本导出，没有手机聊天截图，也不伪造聊天界面；它是 AI 执行者与当前模型的补做记录，不是人类组员与豆包的原始对话截图。
+
+### 4. 对检查清单的执行核对（AI 建议 vs 实际执行）
+
+| 检查项 | 补做回答的建议 / 旧版问题 | 本次实际核对与处理 | 依据 |
+| --- | --- | --- | --- |
+| 原始记录与补做 | 原始材料找不到就写“原始记录缺失”；补做必须标“补做”；不能冒充原始记录 | 明确写原始记录缺失；旧版豆包截图移入 legacy 仅留存，不作为原始或本次补做；本次真正生成了 DeepSeek 补做问答并逐字归档 | 上节；[redo-deepseek-prompt.txt](docs/evidence/ai-log-3/redo-deepseek-prompt.txt)、[redo-deepseek-response.md](docs/evidence/ai-log-3/redo-deepseek-response.md) |
+| 自动化测试是否通过 | 必须本人运行并保留完整输出、退出码、耗时与通过/失败/跳过数，不能猜 | 本人实际执行，退出码 0，`Ran 53 tests in 2.806s`，`OK`，53 项通过、0 失败、0 跳过；不照抄旧日志的 1.778s 等旧数值 | [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt) |
+| 整数与进制 | 覆盖 2/8/10/16 进制、0、正负数、大整数与十六进制大小写 | 本人手工实测 1011₂→11₁₀、255₁₀→11111111₂、255₁₀→FF₁₆、255₁₀→377₈，结果与步骤均正确；负数/大整数的自动化用例本次 53 项中通过（未把未手工点的项目写成手工观察） | [manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md) 第 1 节及截图 01、03–06 |
+| 小数与循环/截断 | 覆盖有限小数、循环小数、较长小数；确认循环节与截断提示 | 本人手工实测 11.625₁₀→1011.101₂、0.1₁₀→0.0(0011)₂ 标出循环节、30 个 3 的长小数显示 `0.010101010101…` 且注明“截断显示 · 未四舍五入” | 同上第 2 节及截图 02、07、08 |
+| 非法输入与恢复 | 空串/越界数字/多小数点等应不崩溃、提示原因、禁用操作、修正后可恢复 | 本人手工输入二进制 `102` 与十进制 `1.2.3`，均出现行内中文原因、结果“输入有误”、步骤 0/0、操作按钮禁用；改回 `101` 后重新转换得 5。另观察到编辑时行内红字先消失，右侧旧错误区要到重新转换才刷新，已如实记录 | 同上第 3 节及截图 09、10a、10b、11 |
+| Enter 转换 | 输入框内直接按真实 Enter，不点击按钮，保留前后对照 | 本人实测：输入 `111` 后按 Enter 前结果仍是旧值 11，按 Enter 后变为 7、步骤 01/07；另在旧错误残留状态按 Enter，十进制 `111` 转为二进制 `1101111` 并清除错误 | 同上第 4 节及截图 12a、12b、13a、13b |
+| 步骤回放 | 核对上一步/下一步/表格跳转/回到开头/末步按钮边界 | 本人逐步点击：01/07→下一步 02/07→下一步 03/07→上一步 02/07；点击表格第 06 行直接到 06/07；回到开头回 01/07；连续下一步到 07/07 后“下一步”禁用、自动按钮显示“重新播放” | 同上第 5 节及截图 13b–19 |
+| 自动播放、暂停与调速 | 确认默认速度、拖动后标签变化、暂停等待不前进、再次点击继续、到末步自动停止；按钮名称以实际实现为准 | 本人实测默认“节奏 0.8 秒”，拖动滑块后为“节奏 0.3 秒”；点击后进入“暂停播放”并在前进，暂停后显示“自动播放”，等待 1.2 秒仍停在 04/07；再次点击继续前进到 06/07，等待后到 07/07 自动停止并显示“重新播放”。本项目只有复用的播放/暂停按钮，没有独立的“继续”按钮 | 同上第 6 节及截图 19–25 |
+| 旧豆包清单中的 `-0.1` | 旧清单把“负数小数如 -0.1”列在非法输入 | 不把旧清单当本项目事实：本次实际运行的自动化用例 `test_negative_decimal_to_binary` 通过，说明本项目支持负小数转换；本次手工验收未单独点测 `-0.1`，不写成手工已测 | [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt) 中 `test_negative_decimal_to_binary ... ok` |
+
+### 5. 本人实际自动化测试结果
+
+- **执行者**：本次任务的 AI 编码代理（本人）；在干净克隆的 `docs/qa-ai-evidence` 分支（提交 `00d7f0b`，代码与 `main` 一致）运行。
+- **命令**：在项目根目录执行 `python -m unittest discover -s tests -v`。
+- **环境**：Windows，Python 3.12.10（官方安装包，Tk 8.6）；命令中的 `python` 即该解释器。
+- **时间**：开始 `2026-12-30 23:14:25 +08:00`，结束 `2026-12-30 23:14:28 +08:00`；测试框架自报 **`Ran 53 tests in 2.806s`**，外层计时（含解释器启动与输出重定向）**3.210 秒**。
+- **退出码**：`0`。
+- **结果**：**53 项全部通过，0 失败，0 跳过**；按原始输出中的测试类名统计为核心算法 `test_core` 43 项、Tkinter 界面冒烟 `test_ui` 10 项。
+- **原始输出**：完整逐字终端输出（含每一项 `... ok` 与测试内中文 docstring）见 [docs/evidence/ai-log-3/unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)。关键尾行：
+
+```text
+----------------------------------------------------------------------
+Ran 53 tests in 2.806s
+
 OK
 ```
 
-说明：退出码 0，43 项核心算法测试和 10 项 Tkinter 界面冒烟测试全部通过；本次复核没有失败或跳过。界面冒烟测试在隐藏窗口中运行，调用真实控件与回调，不是只检查静态代码。
+说明：该日志是本次 23:14 实际运行的新输出，已覆盖上一版 22:49 的旧日志；旧日志中的 `1.778s` 不作为本次结果。测试中界面冒烟用例在隐藏 Tk 窗口调用真实控件，不是只检查静态代码。
 
-### 7. 界面功能验收结果（程序化辅助复核）
+### 6. 本人实际手工界面验收结果
 
-以下是组长在 2026-12-30 用 [interface-acceptance-probe.py](docs/evidence/ai-log-3/interface-acceptance-probe.py) 驱动实际 Tkinter 界面对象和控件回调得到的观察；完整输出见 [interface-acceptance-output.txt](docs/evidence/ai-log-3/interface-acceptance-output.txt)。这是程序化检查，不是人工鼠标逐项操作记录，也不冒充张智杰的个人手工验收。
+- **方式**：本人用 `python main.py` 启动真实 Tkinter 桌面窗口，在该窗口内用真实鼠标点击、点击输入框后 Ctrl+A 全选键入、实际按 Enter 键、按住并拖动速度滑块逐项操作；截图是实际前台窗口的屏幕像素捕获（2514×1556），不是渲染图、伪造图，也不是调用 `next_step()`、`toggle_auto_play()` 等内部方法得到的状态。系统级输入事件由本机 Python 自动化库发送，但操作对象是**真实可见的界面控件**。
+- **记录**：每一步的操作、界面实际文字/结果与对应截图见 [docs/evidence/ai-log-3/manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md)，28 张原始截图存于 [docs/evidence/ai-log-3/manual/](docs/evidence/ai-log-3/manual/)，哈希见 [manual-screenshots-sha256.txt](docs/evidence/ai-log-3/manual-screenshots-sha256.txt)。
 
-| 检查项 | 实际结果 |
-| --- | --- |
-| 整数与进制转换 | 通过。覆盖 `0`、`1`、`255`、`1024`、大整数、负数、二/八/十/十六进制、十六进制字母大小写；转换结果与精确值标记正确 |
-| 小数、循环节与截断 | 通过。有限小数正常结束；`0.1→0.0(0011)` 标出循环节；`-0.1→-0.0(0011)` 为合法负数循环小数；超长小数截断显示且说明未四舍五入 |
-| 非法输入提示 | 通过。空串、单独符号、多个小数点、各进制越界字符、中文和内部空格均显示明确提示，不崩溃；错误状态禁用结果操作，修正后恢复 |
-| 开始按钮 / Enter | 通过。开始按钮命令和 Enter 绑定的处理函数实际运行，分别得到 `5`、`7`；`<Return>` 已绑定输入框。此处确认的是控件回调，未做实体键盘人工点击 |
-| 上一步 / 下一步 / 重播 | 通过。11 步示例的首步上一步禁用；下一步到第 2 步后上一步恢复；跳到第 11 步时下一步禁用、自动按钮变“重新播放”；回到开头恢复初始状态 |
-| 自动播放、暂停/继续、调速 | 通过。默认节奏 0.8 秒；调为 0.3 秒后播放由步骤 0 前进到 1，暂停后等待不前进，再次按同一按钮从步骤 1 继续到 2；滑块 0.7 秒时标签及调度值均为 700 ms |
-| 重复提交/叠加任务 | 通过（按本项目同步转换行为核对）。自动播放存在待执行任务时再次调用开始转换，播放停止、待执行任务清空、步骤归零并重新得到 11.625；没有重复提交造成的并发叠加 |
-| 关闭后重新启动 | 通过（程序化重建 Tk 应用实例）。新实例初始预设 `1011.101`、结果 `11.625`、窗口标题正确 |
+| 验收项目 | 本次本人实际操作看到的真实结果 | 代表性截图 |
+| --- | --- | --- |
+| 整数转换 | 启动默认 `1011.101₂→10` 得 11.625；点击预设 `1011₂→10` 得 **11**（整数·精确值，8 步）；自行选源/目标进制并输入 255：`255₁₀→2` 得 **11111111**（12 步），改目标进制 `→16` 得 **FF**（6 步，表内显示余 15 对应 F），改 `→8` 得 **377**（7 步）。全部正确。 | [03](docs/evidence/ai-log-3/manual/03-integer-preset-1011.png)、[04](docs/evidence/ai-log-3/manual/04-setup-decimal255-to-binary.png)、[05](docs/evidence/ai-log-3/manual/05-decimal255-to-hex.png)、[06](docs/evidence/ai-log-3/manual/06-decimal255-to-octal.png) |
+| 小数与循环节 | 点击 `11.625₁₀→2` 得 **1011.101**（有限小数·精确值，11 步，表格逐位展示除基取余与乘基取整）；点击 `0.1₁₀→2` 得 **0.0(0011)**，说明“循环小数 · 括号内为循环节”，第 08 行显示“余数 2/10 再次出现 → 循环节 (0011)”；输入小数点后 30 个 3 的长小数转二进制，得 **0.010101010101…** 并显示“截断显示 · 未四舍五入”，未卡死未崩溃。 | [02](docs/evidence/ai-log-3/manual/02-decimal-finite-preset.png)、[07](docs/evidence/ai-log-3/manual/07-repeating-0.1-to-binary.png)、[08](docs/evidence/ai-log-3/manual/08-long-decimal-truncation.png) |
+| 非法输入 | 二进制输入 `102` 点开始：输入框下方红字“字符“2”不是合法的 2 进制数字；2 进制可用字符为 0、1。”，右侧“输入有误/请先修正输入/无法完成转换”，结果卡“输入有误”，步骤 0/0，表格清空，上一步/下一步/自动播放/回到开头/复制均灰色禁用，程序未崩溃。改 `101` 时行内红字立即消失（右侧仍为旧错误直到重转），点开始后恢复得 **5**（01/07）。十进制输入 `1.2.3` 点开始：红字“小数点只能出现一次。”，结果“输入有误”，步骤 0/0，操作按钮禁用。 | [09](docs/evidence/ai-log-3/manual/09-invalid-binary-102.png)、[10a](docs/evidence/ai-log-3/manual/10a-error-cleared-on-edit.png)、[10b](docs/evidence/ai-log-3/manual/10b-recovered-101-result5.png)、[11](docs/evidence/ai-log-3/manual/11-invalid-multiple-points.png) |
+| Enter 转换 | 先点预设得到输入 `1011`、结果 11；在输入框改为 `111` 后按 Enter 前结果仍是旧值 **11**（仅编辑不转换）；光标留在输入框按真实 **Enter** 后，结果立即变 **7**（整数·精确值，01/07，首步 `1×2^2=4`，末步 `结果=(7)_10`），全程未点开始按钮。另：十进制→二进制且右侧残留旧错误时输入 `111` 按 Enter，错误清除并按当前进制得 **1101111**（01/11）。 | [13a](docs/evidence/ai-log-3/manual/13a-before-enter-old-result11.png)、[13b](docs/evidence/ai-log-3/manual/13b-after-enter-binary111-result7.png)、[12a](docs/evidence/ai-log-3/manual/12a-before-enter-stale-error.png)、[12b](docs/evidence/ai-log-3/manual/12b-after-enter-decimal111-binary1101111.png) |
+| 步骤回放 | `111₂→10` 共 7 步：初始 01/07，上一步、回到开头禁用；点下一步→02/07（`1×2^1=2`，上一步恢复可用）；再点下一步→03/07（`1×2^0=1`）；点上一步→02/07；鼠标点表格“06”行直接跳到 06/07（阶段“3 小数·乘基取整”高亮，公式“小数部分 = 0”）；点回到开头→01/07；从 01/07 连点下一步 6 次→07/07（阶段“4 合并结果”，`结果=(7)_10`），下一步变灰禁用，自动按钮变为“重新播放”。 | [14](docs/evidence/ai-log-3/manual/14-step02-after-next.png)、[15](docs/evidence/ai-log-3/manual/15-step03-after-next2.png)、[16](docs/evidence/ai-log-3/manual/16-step02-after-prev.png)、[17](docs/evidence/ai-log-3/manual/17-step06-after-table-row-click.png)、[18](docs/evidence/ai-log-3/manual/18-step01-after-reset.png)、[19](docs/evidence/ai-log-3/manual/19-step07-final-after-next-boundary.png) |
+| 调速与自动播放 | 默认显示“节奏 0.8 秒”；按住滑块头拖到最左后显示“节奏 0.3 秒”，步骤仍停 07/07；在 07/07 点“重新播放”后按钮变“暂停播放”，截屏时进度已为 03/07（自动前进）；点击同一按钮暂停后显示“自动播放”，截屏停在 04/07；不操作等待 1.2 秒后仍为 04/07；再点“自动播放”恢复，截屏时已前进到 06/07 且按钮为“暂停播放”；等待后到达 07/07，按钮变回“重新播放”，自动播放停止。 | [20](docs/evidence/ai-log-3/manual/20-speed-changed-to-0.3s.png)、[21](docs/evidence/ai-log-3/manual/21-autoplay-restart-playing.png)、[22](docs/evidence/ai-log-3/manual/22-autoplay-paused.png)、[23](docs/evidence/ai-log-3/manual/23-paused-after-1.2s-still-step04.png)、[24](docs/evidence/ai-log-3/manual/24-resumed-playing-advanced.png)、[25](docs/evidence/ai-log-3/manual/25-autoplay-finished-at-final.png) |
 
-### 8. 关联证据与分工归属
+**手工验收结论**：以上六类项目本次实际逐项操作**全部通过**，本次手工验收未发现失败项。边界如实说明：上述结果是 AI 执行者本人操作真实窗口得到的，不是人类成员张智杰的手工截图或人工目测记录；不能冒充他的个人验收。原始第三次对话仍缺失；旧豆包材料只是历史留存，不能当原始记录或本次补做。
 
-- **记录任务负责人 / 补做对话与截图提供者**：张智杰（GitHub：`zzj2610250831`，学号 `2610250831`），2026-12-30。
-- **分支与草稿提交**：`docs/qa-ai-evidence`；张智杰已提交 `196e112`、`14b6e5c`（仅文档草稿，未合并）；本轮由组长协助把校正后的记录与真实补做证据更新到同一分支，待 PR 审查合并。此前直接提交到 `main` 的 `3890d96`、`a6a959d` 是早期文字稿，不能当作完整原始证据。
-- **材料**：[redo-prompt.txt](docs/evidence/ai-log-3/redo-prompt.txt)、[redo-response.md](docs/evidence/ai-log-3/redo-response.md)、[redo-screenshot-01.jpg](docs/evidence/ai-log-3/redo-screenshot-01.jpg) 至 [redo-screenshot-07.jpg](docs/evidence/ai-log-3/redo-screenshot-07.jpg)、[screenshots-sha256.txt](docs/evidence/ai-log-3/screenshots-sha256.txt)。
-- **实际复核执行与文档整理**：王奥博（组长，协助复核），2026-12-30 晚；运行自动化测试与界面回调检查并整理本节，不将这些运行冒充张智杰独立完成。
-- **复核命令与日志**：`python -m unittest discover -s tests -v` → [unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)；`python docs/evidence/ai-log-3/interface-acceptance-probe.py` → [interface-acceptance-output.txt](docs/evidence/ai-log-3/interface-acceptance-output.txt)；[interface-acceptance-probe.py](docs/evidence/ai-log-3/interface-acceptance-probe.py) 可复现程序化界面检查。
-- **保留的边界**：原始第三次对话仍未找回；第 4 节是真实补做对话的可见部分，不是原始对话，也不是完整逐字稿；人工鼠标逐项点测（包括实际键盘输入、真实鼠标点表格行和肉眼观察）未作为张智杰的原始记录保存，本文只报告已实际执行的自动化测试、程序化界面回调检查及可见证据。
+### 7. 关联证据与分工归属
+
+- **原始记录**：缺失；已如实写明，未让豆包补写或冒充原始记录。
+- **本次补做对话**：由本次任务执行者（AI 编码代理）在 DeepSeek Harness 当前会话实际提问并保存模型真实回答；[redo-deepseek-prompt.txt](docs/evidence/ai-log-3/redo-deepseek-prompt.txt)、[redo-deepseek-response.md](docs/evidence/ai-log-3/redo-deepseek-response.md)、[redo-deepseek-metadata.txt](docs/evidence/ai-log-3/redo-deepseek-metadata.txt)。未使用豆包。
+- **本次自动化测试**：AI 编码代理本人执行，[unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)（53 项通过，2.806s，退出码 0，2026-12-30 23:14:25–23:14:28）。
+- **本次手工验收**：[manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md) 与 [manual/](docs/evidence/ai-log-3/manual/) 下 28 张真实窗口截图及 [manual-screenshots-sha256.txt](docs/evidence/ai-log-3/manual-screenshots-sha256.txt)。
+- **证据目录总说明与哈希**：[docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)、[sha256-manifest.txt](docs/evidence/ai-log-3/sha256-manifest.txt)。
+- **旧版留存**：[legacy-doubao-redo/](docs/evidence/ai-log-3/legacy-doubao-redo/)（旧豆包截图/转写，前人提供，非原始、非本次补做）、[legacy-automated-probe/](docs/evidence/ai-log-3/legacy-automated-probe/)（旧程序化探针，非手工验收）。
+- **分支与提交流程**：材料补齐后提交到 `docs/qa-ai-evidence` 分支并向 `main` 正式创建 Pull Request；PR 编号与状态以 GitHub 实际记录为准（不在合并前预写“已合并”）。本次提交账号为仓库协作者 `zzj2610250831`（张智杰的 GitHub 账号，由现有已登录会话授权提交）；材料执行者与账号归属已在上面分别说明，不把 AI 执行写成张智杰本人手工操作。
 
 ## 四、小组复盘
 
 - **有效提示方式**：明确分支、目标文件、禁止改动项、输出要求与验证命令，比只说“帮我改一下界面”更容易得到可审查的结果（记录二）。
 - **AI 出错与人工纠正**：记录二中的测试分类“38 核心 + 11 界面”是真实的人工核对纠正案例；初版自测也发现并修正了循环小数 `is_exact` 状态矛盾。
 - **验收发现并回退低质量改动**：PR #6 的 AI 辅助改动除增加 4 个有效测试外，还夹带了把规范输出 `0.1` 改成 `.1`、截断提示文案和改名弱化已有测试等问题。组长验收复跑时发现，在修复 [PR #8](https://github.com/wab123456/base-converter-demo/pull/8) 中恢复 `0.1` 规范输出、完整文案与原测试，保留 4 个新增测试，53 项测试全部通过。
-- **流程偏差与修正**：记录三原计划经分支和 PR 提交，实际由张智杰直接编辑 `main`；已在记录三中如实说明，并由 PR #8 补齐记录内容。后续如有成员补充任务，应坚持从分支提 PR 再合并。
+- **流程偏差与修正**：记录三原计划经分支和 PR 提交，实际由张智杰直接编辑 `main`；已在记录三中如实说明，并由 PR #8 补齐记录内容。后续 `docs/qa-ai-evidence` 的模板稿（`196e112`、`14b6e5c`）曾原样贴入占位步骤与未闭合代码块，上一版 PR #14 仍以旧豆包补做材料和程序化探针代替本人实测，验收未通过。本次由 AI 编码代理本人重做：实际运行 53 项测试、逐项操作真实窗口并保存截图、真实生成 DeepSeek 补做对话，旧材料移入 `legacy-*` 仅留存，原始记录仍如实标注缺失；材料补齐后经 `docs/qa-ai-evidence` 分支正式提 PR，由组长核对后决定是否合并。后续如有成员补充任务，应坚持真实执行、从分支提 PR 再合并。

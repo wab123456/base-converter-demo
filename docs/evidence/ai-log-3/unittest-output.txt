@@ -1,66 +1,76 @@
-# 记录三复跑：python -m unittest discover -s tests -v
-# 时间：2026-12-30 22:49:38 +0800（UTC+8）
-# 基线：分支 docs/qa-ai-evidence；代码与 main 697e64e 一致，仅补充 docs/evidence/ai-log-3/ 证据和记录文档
-# 退出码：0
-test_binary_to_decimal_with_fraction (test_core.TestIntegerConversions) ... ok
-test_binary_to_hex (test_core.TestIntegerConversions) ... ok
-test_decimal_to_binary_with_fraction (test_core.TestIntegerConversions) ... ok
-test_decimal_to_hex (test_core.TestIntegerConversions) ... ok
-test_hex_to_binary (test_core.TestIntegerConversions) ... ok
-test_invalid_hex_digits_are_uppercased (test_core.TestIntegerConversions) ... ok
-test_leading_and_trailing_zeros_are_normalized (test_core.TestIntegerConversions) ... ok
-test_octal_and_decimal (test_core.TestIntegerConversions) ... ok
-test_integer_beyond_float_precision (test_core.TestPrecisionAndRandomProperties) ... ok
-test_random_exact_conversions_round_trip (test_core.TestPrecisionAndRandomProperties) ... ok
-test_very_large_binary_integer (test_core.TestPrecisionAndRandomProperties) ... ok
-test_cycle_detected_exactly_at_limit (test_core.TestRepeatingDecimals) ... ok
-test_cycle_not_closed_within_small_limit_is_truncated (test_core.TestRepeatingDecimals) ... ok
-test_finite_conversion_beyond_limit_is_marked_truncated (test_core.TestRepeatingDecimals) ... ok
-test_long_cycle_is_truncated_honestly (test_core.TestRepeatingDecimals) ... ok
-test_one_fifth_decimal_to_binary_is_purely_repeating (test_core.TestRepeatingDecimals) ... ok
-test_one_fifth_decimal_to_octal (test_core.TestRepeatingDecimals) ... ok
-test_one_tenth_decimal_to_binary (test_core.TestRepeatingDecimals) ... ok
-test_repeating_binary_to_decimal_is_not_supported_as_input (test_core.TestRepeatingDecimals) ... ok
-test_negative_binary_to_decimal (test_core.TestSignsAndSpecialForms) ... ok
-test_negative_decimal_to_binary (test_core.TestSignsAndSpecialForms) ... ok
-test_negative_zero_is_zero (test_core.TestSignsAndSpecialForms) ... ok
-test_positive_sign_and_omitted_leading_zero (test_core.TestSignsAndSpecialForms) ... ok
-test_same_base_still_gives_steps (test_core.TestSignsAndSpecialForms) ... ok
-test_source_decimal_skips_positional_expansion (test_core.TestSignsAndSpecialForms) ... ok
-test_spacing_only_around_input_is_ignored (test_core.TestSignsAndSpecialForms) ... ok
-test_target_decimal_skips_division_and_multiplication (test_core.TestSignsAndSpecialForms) ... ok
-test_zero_has_no_division_rows (test_core.TestSignsAndSpecialForms) ... ok
-test_expected_step_count_for_binary_fraction (test_core.TestSteps) ... ok
-test_hex_digit_explanations_show_letter_mapping (test_core.TestSteps) ... ok
-test_invalid_input_raises_error (test_core.TestSteps)
-异常输入：非法数字应抛出 ConversionError ... ok
-test_normal_fraction_conversion (test_core.TestSteps)
-正常输入：十进制小数转二进制 ... ok
-test_normal_integer_conversion (test_core.TestSteps)
-正常输入：十进制整数转二进制 ... ok
-test_phase_order_and_final_step (test_core.TestSteps) ... ok
-test_positional_expansion_contains_weights_and_exact_values (test_core.TestSteps) ... ok
-test_zero_boundary (test_core.TestSteps)
-边界情况：数字 0 ... ok
-test_digit_limit (test_core.TestValidation) ... ok
-test_empty_inputs (test_core.TestValidation) ... ok
-test_internal_space_is_rejected (test_core.TestValidation) ... ok
-test_invalid_digit_for_base (test_core.TestValidation) ... ok
-test_invalid_fraction_limit (test_core.TestValidation) ... ok
-test_multiple_points (test_core.TestValidation) ... ok
-test_unsupported_base (test_core.TestValidation) ... ok
-test_auto_play_advances_and_can_pause (test_ui.TestUISmoke) ... ok
-test_auto_play_restarts_at_end_and_stops_after_last_step (test_ui.TestUISmoke) ... ok
-test_copy_feedback_resets_on_error_and_next_success (test_ui.TestUISmoke) ... ok
-test_copy_result_sets_clipboard_and_feedback (test_ui.TestUISmoke) ... ok
-test_default_conversion_populates_result_and_steps (test_ui.TestUISmoke) ... ok
-test_invalid_input_shows_inline_error_and_disables_controls (test_ui.TestUISmoke) ... ok
-test_long_exact_decimal_uses_scrollable_single_line_entry (test_ui.TestUISmoke) ... ok
-test_next_previous_and_jump_update_controls (test_ui.TestUISmoke) ... ok
-test_repeating_decimal_preset_and_cycle_step (test_ui.TestUISmoke) ... ok
-test_swap_bases_keeps_input_and_converts (test_ui.TestUISmoke) ... ok
+﻿# 记录三：本人实际运行的自动化测试原始输出
+# 命令：python -m unittest discover -s tests -v
+# 执行者：本次任务的 AI 编码代理（本人实际执行，非转发给豆包，非照抄旧日志）
+# 工作目录：C:\Users\86396\Documents\deepseek-harness\default-workspace\base-converter-demo
+# 代码版本：git HEAD 00d7f0b（docs/qa-ai-evidence），测试文件与 main 一致
+# Python：Python 3.12.10
+# 开始时间：2026-12-30 23:14:25 +08:00
+# 结束时间：2026-12-30 23:14:28 +08:00
+# 进程退出码：0
+# 测试框架自报：Ran 53 tests in 2.806s
+# 外层计时（含进程启动与输出重定向）：3.210 秒
+# 结果：OK；53 项全部通过，无失败、无跳过（43 项核心 + 10 项 Tkinter 界面冒烟，按测试类方法名统计）
+# 以下为原始输出逐字保留：
+test_binary_to_decimal_with_fraction (test_core.TestIntegerConversions.test_binary_to_decimal_with_fraction) ... ok
+test_binary_to_hex (test_core.TestIntegerConversions.test_binary_to_hex) ... ok
+test_decimal_to_binary_with_fraction (test_core.TestIntegerConversions.test_decimal_to_binary_with_fraction) ... ok
+test_decimal_to_hex (test_core.TestIntegerConversions.test_decimal_to_hex) ... ok
+test_hex_to_binary (test_core.TestIntegerConversions.test_hex_to_binary) ... ok
+test_invalid_hex_digits_are_uppercased (test_core.TestIntegerConversions.test_invalid_hex_digits_are_uppercased) ... ok
+test_leading_and_trailing_zeros_are_normalized (test_core.TestIntegerConversions.test_leading_and_trailing_zeros_are_normalized) ... ok
+test_octal_and_decimal (test_core.TestIntegerConversions.test_octal_and_decimal) ... ok
+test_integer_beyond_float_precision (test_core.TestPrecisionAndRandomProperties.test_integer_beyond_float_precision) ... ok
+test_random_exact_conversions_round_trip (test_core.TestPrecisionAndRandomProperties.test_random_exact_conversions_round_trip) ... ok
+test_very_large_binary_integer (test_core.TestPrecisionAndRandomProperties.test_very_large_binary_integer) ... ok
+test_cycle_detected_exactly_at_limit (test_core.TestRepeatingDecimals.test_cycle_detected_exactly_at_limit) ... ok
+test_cycle_not_closed_within_small_limit_is_truncated (test_core.TestRepeatingDecimals.test_cycle_not_closed_within_small_limit_is_truncated) ... ok
+test_finite_conversion_beyond_limit_is_marked_truncated (test_core.TestRepeatingDecimals.test_finite_conversion_beyond_limit_is_marked_truncated) ... ok
+test_long_cycle_is_truncated_honestly (test_core.TestRepeatingDecimals.test_long_cycle_is_truncated_honestly) ... ok
+test_one_fifth_decimal_to_binary_is_purely_repeating (test_core.TestRepeatingDecimals.test_one_fifth_decimal_to_binary_is_purely_repeating) ... ok
+test_one_fifth_decimal_to_octal (test_core.TestRepeatingDecimals.test_one_fifth_decimal_to_octal) ... ok
+test_one_tenth_decimal_to_binary (test_core.TestRepeatingDecimals.test_one_tenth_decimal_to_binary) ... ok
+test_repeating_binary_to_decimal_is_not_supported_as_input (test_core.TestRepeatingDecimals.test_repeating_binary_to_decimal_is_not_supported_as_input) ... ok
+test_negative_binary_to_decimal (test_core.TestSignsAndSpecialForms.test_negative_binary_to_decimal) ... ok
+test_negative_decimal_to_binary (test_core.TestSignsAndSpecialForms.test_negative_decimal_to_binary) ... ok
+test_negative_zero_is_zero (test_core.TestSignsAndSpecialForms.test_negative_zero_is_zero) ... ok
+test_positive_sign_and_omitted_leading_zero (test_core.TestSignsAndSpecialForms.test_positive_sign_and_omitted_leading_zero) ... ok
+test_same_base_still_gives_steps (test_core.TestSignsAndSpecialForms.test_same_base_still_gives_steps) ... ok
+test_source_decimal_skips_positional_expansion (test_core.TestSignsAndSpecialForms.test_source_decimal_skips_positional_expansion) ... ok
+test_spacing_only_around_input_is_ignored (test_core.TestSignsAndSpecialForms.test_spacing_only_around_input_is_ignored) ... ok
+test_target_decimal_skips_division_and_multiplication (test_core.TestSignsAndSpecialForms.test_target_decimal_skips_division_and_multiplication) ... ok
+test_zero_has_no_division_rows (test_core.TestSignsAndSpecialForms.test_zero_has_no_division_rows) ... ok
+test_expected_step_count_for_binary_fraction (test_core.TestSteps.test_expected_step_count_for_binary_fraction) ... ok
+test_hex_digit_explanations_show_letter_mapping (test_core.TestSteps.test_hex_digit_explanations_show_letter_mapping) ... ok
+test_invalid_input_raises_error (test_core.TestSteps.test_invalid_input_raises_error)
+�쳣���룺�Ƿ�����Ӧ�׳� ConversionError ... ok
+test_normal_fraction_conversion (test_core.TestSteps.test_normal_fraction_conversion)
+�������룺ʮ����С��ת������ ... ok
+test_normal_integer_conversion (test_core.TestSteps.test_normal_integer_conversion)
+�������룺ʮ��������ת������ ... ok
+test_phase_order_and_final_step (test_core.TestSteps.test_phase_order_and_final_step) ... ok
+test_positional_expansion_contains_weights_and_exact_values (test_core.TestSteps.test_positional_expansion_contains_weights_and_exact_values) ... ok
+test_zero_boundary (test_core.TestSteps.test_zero_boundary)
+�߽���������� 0 ... ok
+test_digit_limit (test_core.TestValidation.test_digit_limit) ... ok
+test_empty_inputs (test_core.TestValidation.test_empty_inputs) ... ok
+test_internal_space_is_rejected (test_core.TestValidation.test_internal_space_is_rejected) ... ok
+test_invalid_digit_for_base (test_core.TestValidation.test_invalid_digit_for_base) ... ok
+test_invalid_fraction_limit (test_core.TestValidation.test_invalid_fraction_limit) ... ok
+test_multiple_points (test_core.TestValidation.test_multiple_points) ... ok
+test_unsupported_base (test_core.TestValidation.test_unsupported_base) ... ok
+test_auto_play_advances_and_can_pause (test_ui.TestUISmoke.test_auto_play_advances_and_can_pause) ... ok
+test_auto_play_restarts_at_end_and_stops_after_last_step (test_ui.TestUISmoke.test_auto_play_restarts_at_end_and_stops_after_last_step) ... ok
+test_copy_feedback_resets_on_error_and_next_success (test_ui.TestUISmoke.test_copy_feedback_resets_on_error_and_next_success) ... ok
+test_copy_result_sets_clipboard_and_feedback (test_ui.TestUISmoke.test_copy_result_sets_clipboard_and_feedback) ... ok
+test_default_conversion_populates_result_and_steps (test_ui.TestUISmoke.test_default_conversion_populates_result_and_steps) ... ok
+test_invalid_input_shows_inline_error_and_disables_controls (test_ui.TestUISmoke.test_invalid_input_shows_inline_error_and_disables_controls) ... ok
+test_long_exact_decimal_uses_scrollable_single_line_entry (test_ui.TestUISmoke.test_long_exact_decimal_uses_scrollable_single_line_entry) ... ok
+test_next_previous_and_jump_update_controls (test_ui.TestUISmoke.test_next_previous_and_jump_update_controls) ... ok
+test_repeating_decimal_preset_and_cycle_step (test_ui.TestUISmoke.test_repeating_decimal_preset_and_cycle_step) ... ok
+test_swap_bases_keeps_input_and_converts (test_ui.TestUISmoke.test_swap_bases_keeps_input_and_converts) ... ok
 
 ----------------------------------------------------------------------
-Ran 53 tests in 1.778s
+Ran 53 tests in 2.806s
 
 OK
+
