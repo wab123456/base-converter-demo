@@ -105,43 +105,130 @@ AI 给出的代码差异原文见 [docs/evidence/ui-enter-hint/3-changes.md](doc
 - 测试命令：`python -m unittest discover -s tests -v`，49 项通过
 
 ## 三、记录三：测试验收与 AI 记录整理
+下面是可直接执行的补齐方案。核心原则：找不到原始记录，就如实写“原始记录缺失”，再补做一次真实对话；不要凭记忆重写一份，冒充当时的原始对话。
+1. 先从最新 main 建分支
+在项目根目录执行：
+git fetch origin
+git switch -c docs/qa-ai-evidence origin/main
+检查当前分支和文件：
+git branch --show-current
+ls
+建议先看一下记录三现在的内容：
+git show origin/main:AI_Prompts_Log.md
+2. 判断原始证据能否找回
+先检查这些位置：
+• 浏览器历史记录
+• 豆包对话历史
+• 聊天截图
+• 群聊记录
+• 之前提交或 PR 中的附件
+• docs/evidence/ 下已有文件
+如果能找到当时的完整提示词和回答，就保存到：
+docs/evidence/ai-log-3/
+├── original-prompt.txt
+├── original-response.md
+└── original-screenshot.png
+其中 original-prompt.txt 和 original-response.md 必须是复制出来的原始内容，不要润色。截图有几张就放几张，没有就不要建空文件。
+如果确实找不回，在记录三里明确写：
+原始记录状态：缺失。 目前未找到第三次对话的原始提示词、完整回答或截图，因此不进行事后补写。下面保留的是重新进行的一次真实对话，不作为原对话的逐字复原。
+3. 补做一次真实对话
+建议就用“审阅测试用例和验收清单”，与测试验收直接相关。可以把下面这段作为真实提示词发给我：
+请帮我审阅 base-converter-demo 的测试用例和手工验收清单。项目包含二、八、十、十六进制整数和小数转换，需要检查循环小数、精度终止、非法输入、Enter 快捷键和界面回放。请指出可能遗漏的测试场景，并给出手工验收步骤；不要直接修改代码。
+收到回答后，不要删改，完整保存：
+docs/evidence/ai-log-3/
+├── redo-prompt.txt
+├── redo-response.md
+└── redo-screenshot.png
+截图要能看到完整对话时间和双方内容。如果一张放不下，可以截多张，命名为：
+redo-screenshot-1.png
+redo-screenshot-2.png
+没有截图时，就只保存逐字稿，并写“截图未保存”，不要虚构图片路径。
+4. 更新记录三
+可以按下面的结构填写。
+## 三、记录三：测试验收
 
 ### 1. 背景与目标
 
-核心功能和界面提示完成后，由张智杰负责执行测试与手工验收，并整理 AI 结对编程记录。该任务开始时 PR #6 尚未合并，仓库为 49 项测试；PR #6 合并后为 53 项。
+对 base-converter-demo 运行自动化测试，并按验收清单进行手工检查，确认进制转换功能和界面功能符合预期。
 
-### 2. 提示词（原文）
+### 2. 原始记录状态
 
-> 验收这个项目：在 feature/qa-ai-log 分支运行一遍测试并做手工验收，把结果写进 PR 描述；收集 3 条真实 AI 对话，把 AI_Prompts_Log.md 的模板补完整，再提 PR。
+原始记录缺失。目前没有找到第三次 AI 对话的原始提示词、完整回答和截图，因此下面不补写所谓“原始回答”。
 
-说明：这是当时下达给成员的任务原文，计划通过 `feature/qa-ai-log` 分支和 PR 完成；实际提交方式与计划有偏差，见下文。
+为补齐证据，于【填写真实日期和时间】重新进行了一次真实对话，内容是请 AI 审阅测试用例和手工验收清单。本次对话不能替代原对话。
 
-### 3. AI 原始输出
+### 3. 补做对话的真实使用方式
 
-成员保留的 AI 回答要点（为任务拆解与 PR 模板，**未保存完整逐字稿或截图**）：
+- 使用工具：【豆包网页端 / 豆包 App / 其他】
+- 使用账号：【填写实际账号】
+- 对话时间：【填写真实时间】
+- 提示词：见 `docs/evidence/ai-log-3/redo-prompt.txt`
+- 完整回答：见 `docs/evidence/ai-log-3/redo-response.md`
+- 截图：`docs/evidence/ai-log-3/redo-screenshot.png`（没有就删除本行）
 
-- 将任务拆分为：切换分支、运行测试、手工验收、补全记录、提交代码、创建 PR；
-- 测试命令为 `python -m unittest discover -s tests -v`；
-- 强调测试结果须由本人实际运行后填写，不能直接照抄 AI 结论。
+### 4. 人工核对
 
-可核对的初次文字稿存档：提交 `3890d96`（2026-12-24，张智杰通过 GitHub 网页编辑）。
+| AI 提出的建议 | 人工核对结果 | 是否采纳 |
+|---|---|---|
+| 【按真实回答填写】 | 【实际检查结果】 | 是 / 否 |
 
-### 4. 人工分析与修改
+核对时不能只看回答是否通顺，要实际打开代码或运行程序确认。AI 建议如果与项目代码不符，应写“不采纳”，并说明原因。
 
-| 检查项 | AI / 任务原始要求 | 实际执行与人工核对 | 验证 / 证据 |
-| --- | --- | --- | --- |
-| 分支与 PR | 原计划在 `feature/qa-ai-log` 分支完成并提交 PR | **实际没有该分支或 PR**：张智杰通过 GitHub 网页直接提交到 `main`（`3890d96`、`a6a959d`）。记录如实说明，不虚构分支、提交或 PR 链接 | GitHub 提交 `3890d96`、`a6a959d`；远程仓库无 `feature/qa-ai-log` 分支 |
-| 测试结果 | 初稿写“共运行 49 项、核心 39 项、界面 10 项，全部通过” | 该数字与当时 `main`（PR #6 合并前）一致；PR #6 合并后为 53 项（核心 43 + 界面 10），2026-12-30 复跑通过 | `python -m unittest discover -s tests -v`：`Ran 53 tests ... OK` |
-| 手工验收 | 检查进制转换、按权展开、除基取余、循环节、“Enter”提示和窗口标题行 | 复核“Enter”提示已由 PR #4 合并，窗口标题行未改；2026-12-30 复跑全部 53 项测试通过 | PR #4、PR #6、PR #7 与复跑结果 |
-| 文档格式 | 初稿 `3890d96` 为纯文本；次稿 `a6a959d` 增加标题、引用和表格 | 仍有“填写实际检查结果”等未填占位；本次修订改为实际事实，删除“待补”及原文中不存在的分支 / PR 关联 | 本次提交后的 `AI_Prompts_Log.md` |
+### 5. 实际测试结果
 
-### 5. 关联证据
+执行命令：
 
-- **成员 / 日期**：张智杰（GitHub：`zzj2610250831`，学号 `2610250831`），2026-12-24
-- **实际提交**：`3890d96`、`a6a959d`（均由 `zzj2610250831` 通过 GitHub 网页直接提交到 `main`）
-- **分支 / PR**：无；原任务中的 `feature/qa-ai-log` 是计划名称，不是实际分支
-- **测试**：PR #6 合并后运行 `python -m unittest discover -s tests -v`，53 项通过
-- **待补充材料**：本条 AI 输出只有任务拆解要点，缺完整原始截图或逐字稿，建议张智杰后续补原始记录
+```bash
+python -m unittest discover -s tests -v
+真实终端结果：
+【把终端输出原样粘贴到这里】
+应以实际输出为准。只有运行后确实显示 53 项通过，才能写“53 项通过”；如果不是，就写真实数量和失败信息。
+6. 手工验收结果
+检查项 实际结果 
+整数转换 【填写】 
+小数转换及循环节 【填写】 
+非法输入提示 【填写】 
+Enter 开始转换 【填写】 
+步骤回放和调速 【填写】 
+
+7. 关联证据
+• docs/evidence/ai-log-3/redo-prompt.txt
+• docs/evidence/ai-log-3/redo-response.md
+• docs/evidence/ai-log-3/redo-screenshot.png（没有就删除）
+• 测试终端输出记录：【填写实际文件路径；没有保存文件就写“结果记录于本文”】
+## 5. 跑测试并保存真实结果
+执行：
+
+```bash
+python -m unittest discover -s tests -v
+把完整输出复制到记录三里。最好同时保存一份：
+python -m unittest discover -s tests -v > docs/evidence/ai-log-3/unittest-output.txt 2>&1
+Windows CMD 也可以执行同样的重定向命令。若最后有失败项，不要删，保留失败信息并修复后再跑一次。
+6. 提交并推送
+先检查改动，避免把截图之外的临时文件提交进去：
+git status
+git diff
+然后执行：
+git add AI_Prompts_Log.md docs/evidence/ai-log-3/
+git commit -m "docs: 补充AI记录三原始证据与验收结果"
+git push -u origin docs/qa-ai-evidence
+不要直接执行笼统的 git add .，除非已经确认工作区里没有无关文件。
+7. 创建 PR
+到 GitHub 从 docs/qa-ai-evidence 向 main 创建 PR。PR 描述可以写：
+## 修改内容
+
+- 如实说明记录三原始对话是否找回
+- 若未找回，补充重新进行的真实对话逐字稿及截图
+- 更新人工核对和手工验收结果
+- 补充 unittest 实际运行结果
+
+## 测试
+
+python -m unittest discover -s tests -v
+
+结果：【53】
+
+
 
 ## 四、小组复盘
 
