@@ -76,8 +76,7 @@ base-converter-demo/
 │  └─ test_ui.py                         # 10 项界面冒烟测试
 ├─ docs/
 │  ├─ system-overview.png                # 系统架构与数据流图
-│  ├─ git-workflow.md                    # 分支规范、真实冲突演练与提交证据
-│  └─ demo-and-defense.md                # 课堂演示提纲与答辩要点
+│  └─ git-workflow.md                    # 分支规范、真实冲突演练与提交证据
 ├─ screenshots/
 │  ├─ app-main.png                       # 有限小数示例截图
 │  └─ app-cycle.png                      # 循环小数示例截图
