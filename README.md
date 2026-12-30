@@ -20,7 +20,7 @@
 - **循环小数检测**：用“余数是否重复出现”判断循环，自动标出循环节，例如 `0.1₁₀ = 0.0(0011)₂`；超过 12 位仍未闭合时如实标为“截断”，不冒充精确值。
 - **友好交互**：单步上一步 / 下一步、自动播放 / 暂停、播放节奏调节、点击步骤表跳转、快速示例、一键复制结果。
 - **输入校验**：非法字符、超出进制的数字、多个小数点、空输入等都会在输入框下方给出中文提示并暂时禁用步骤按钮。
-- **可测试架构**：核心算法与 Tkinter 界面分离；当前初版已通过 **49 项自动化测试**（39 项核心逻辑 + 10 项界面冒烟）。
+- **可测试架构**：核心算法与 Tkinter 界面分离；当前版本已通过 **53 项自动化测试**（43 项核心逻辑 + 10 项界面冒烟）。
 
 ![循环小数示例：0.1 从十进制转换到二进制](screenshots/app-cycle.png)
 
@@ -53,7 +53,7 @@ python main.py
 python -m unittest discover -s tests -v
 ```
 
-期望结果：`Ran 49 tests ... OK`。如果 Linux 无图形显示环境导致界面冒烟测试被跳过，39 项核心测试仍应全部通过；在课堂电脑上应以 49 项全部通过为准。
+期望结果：`Ran 53 tests ... OK`。如果 Linux 无图形显示环境导致界面冒烟测试被跳过，43 项核心测试仍应全部通过；在课堂电脑上应以 53 项全部通过为准。
 
 ## 三、30 秒演示路线
 
@@ -72,7 +72,7 @@ base-converter-demo/
 │  ├─ core.py                            # 纯算法：校验、精确转换、步骤生成
 │  └─ ui.py                              # Tkinter 布局、状态、回放与错误提示
 ├─ tests/
-│  ├─ test_core.py                       # 39 项核心逻辑测试
+│  ├─ test_core.py                       # 43 项核心逻辑测试
 │  └─ test_ui.py                         # 10 项界面冒烟测试
 ├─ docs/
 │  ├─ system-overview.png                # 系统架构与数据流图
@@ -118,13 +118,36 @@ base-converter-demo/
 ## 七、GitHub 仓库与协作记录
 
 - 远程仓库：[https://github.com/wab123456/base-converter-demo](https://github.com/wab123456/base-converter-demo)（公开仓库）
-- 主分支：`main`，始终保持可运行
-- 已建立分支：`main`（初版上传）、`docs/complete-project-setup`（补全缺失文件、更新文档）、`docs/team-info`（填写五名成员真实信息与分工）
-- 后续功能分支：由各成员按分工从 `main` 建立，实际分支与 PR 见 Pull requests 页面
-- Pull Request 列表：[https://github.com/wab123456/base-converter-demo/pulls](https://github.com/wab123456/base-converter-demo/pulls)
-- 合并冲突记录：待小组完成真实冲突演练后补充 PR / 提交链接
+- 主分支：`main`，始终保持可运行；所有功能与文档改动均从成员分支经 Pull Request 合并到 `main`。
 
-> 当前仓库包含 AI 辅助生成的**可运行初版**，以及组长补全项目文件、更新五人分工与仓库地址的提交。成员功能分支、相互审查、真实冲突解决与 AI 对话记录不能由模板代替，仍需由小组成员在 GitHub 上实际完成并保留记录。
+### 7.1 分支记录
+
+| 分支 | 用途 | 来源 PR | 状态 |
+| --- | --- | --- | --- |
+| `main` | 稳定主线，始终保持可运行 | — | 受保护主线 |
+| `docs/complete-project-setup` | 补全缺失项目文件、更新五人分工与仓库地址 | [#1](https://github.com/wab123456/base-converter-demo/pull/1) | 已合并 |
+| `docs/team-info` | 填写五名成员真实姓名、学号与分工 | [#2](https://github.com/wab123456/base-converter-demo/pull/2) | 已合并 |
+| `docs/group-name` | 填写小组名称「2班12组」 | [#3](https://github.com/wab123456/base-converter-demo/pull/3) | 已合并 |
+| `feature/ui-enter-hint` | 在「开始转换」按钮下方添加 Enter 快捷键提示 | [#4](https://github.com/wab123456/base-converter-demo/pull/4) | 已合并 |
+| `docs/ai-log-ui-record` | 补全真实 AI 记录与界面任务原始证据 | [#5](https://github.com/wab123456/base-converter-demo/pull/5) | 已合并 |
+| `feature/core-tests` | 补充核心模块测试并完善注释 | [#6](https://github.com/wab123456/base-converter-demo/pull/6) | 已合并 |
+
+### 7.2 Pull Request 列表（均已合并到 `main`）
+
+| PR | 标题 | 分支 → `main` | 作者 | 合并时间 |
+| --- | --- | --- | --- | --- |
+| [#1](https://github.com/wab123456/base-converter-demo/pull/1) | docs: 补全项目文件并更新五人分工与 GitHub 地址 | `docs/complete-project-setup` → `main` | wab123456 | 2026-12-23 21:39 |
+| [#2](https://github.com/wab123456/base-converter-demo/pull/2) | docs: 填写五名成员真实信息与分工 | `docs/team-info` → `main` | wab123456 | 2026-12-23 22:22 |
+| [#3](https://github.com/wab123456/base-converter-demo/pull/3) | docs: 填写小组名称 2班12组 | `docs/group-name` → `main` | wab123456 | 2026-12-23 22:35 |
+| [#4](https://github.com/wab123456/base-converter-demo/pull/4) | ui: 在开始转换按钮下方添加 Enter 快捷键提示 | `feature/ui-enter-hint` → `main` | ZWS122 | 2026-12-23 23:11 |
+| [#5](https://github.com/wab123456/base-converter-demo/pull/5) | docs: 补全真实 AI 记录与朱文硕界面任务原始证据 | `docs/ai-log-ui-record` → `main` | wab123456 | 2026-12-23 23:15 |
+| [#6](https://github.com/wab123456/base-converter-demo/pull/6) | 测试：补充核心模块测试并完善注释 | `feature/core-tests` → `main` | lyz071117 | 2026-12-29 02:58 |
+
+### 7.3 代码审查与合并冲突记录
+
+- **冲突演练方案与留痕要求**：两位成员从同一 `main` 起点修改同一行、触发冲突后协商解决、回归测试并保留记录（冲突标记 / PR 讨论 / 解决提交）的步骤与证据清单，见 [docs/git-workflow.md](docs/git-workflow.md) 第六步「真实合并冲突演练」。
+- **界面改动的审查与合并**：[PR #4](https://github.com/wab123456/base-converter-demo/pull/4) 由组长提交 Approve 审查意见后合并，合并提交 `b5273ed`；审查确认未改动保留给冲突演练的窗口标题行，分支代码测试全部通过。
+- **核心测试分支的集成回归**：[PR #6](https://github.com/wab123456/base-converter-demo/pull/6) 合并提交 `7f61fdf`，合并前 `python -m unittest discover -s tests -v` 为 **53 项全部通过**（43 项核心逻辑 + 10 项界面冒烟）。
 
 ## 八、提交前检查清单
 
@@ -133,7 +156,7 @@ base-converter-demo/
 - [ ] 每位成员都有真实的 `feature/*` 分支、提交记录和 PR；组长完成了至少一次正式的代码审查（Code Review）。
 - [ ] 真实发生并解决过一次合并冲突，保留了冲突标记 / PR 讨论 / 解决提交与测试通过记录。
 - [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果。
-- [ ] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，49 项全部通过。
+- [ ] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过。
 - [ ] 从远程 `main` 新克隆一份到干净目录，按本 README 的步骤重新启动并截图。
 - [ ] 开源协议、五人贡献者名单、README 运行截图已齐备（作业不要求提交 PPT 或视频）。
 
