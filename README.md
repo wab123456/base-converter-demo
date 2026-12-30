@@ -82,7 +82,7 @@ base-converter-demo/
 │  ├─ app-main.png                       # 有限小数示例截图
 │  └─ app-cycle.png                      # 循环小数示例截图
 ├─ Project_Requirements_and_Design.md    # 需求与设计文档
-├─ AI_Prompts_Log.md                     # AI 结对编程记录（待填入真实记录）
+├─ AI_Prompts_Log.md                     # AI 结对编程记录（3 则记录及复核说明）
 ├─ LICENSE                               # MIT 开源协议
 ├─ .gitignore
 └─ requirements.txt                      # 说明：无第三方依赖
@@ -118,19 +118,22 @@ base-converter-demo/
 ## 七、GitHub 仓库与协作记录
 
 - 远程仓库：[https://github.com/wab123456/base-converter-demo](https://github.com/wab123456/base-converter-demo)（公开仓库）
-- 主分支：`main`，始终保持可运行；所有功能与文档改动均从成员分支经 Pull Request 合并到 `main`。
+- 主分支：`main`，始终保持可运行；功能改动经成员分支与 Pull Request 合并。**如实说明**：`AI_Prompts_Log.md` 记录三由张智杰通过 GitHub 网页直接提交到 `main`（`3890d96`、`a6a959d`），未经过分支或 PR；该偏差已写入 [AI_Prompts_Log.md](AI_Prompts_Log.md)，并由 PR #8 做文档校正。
+- 分支保护状态：仓库当前未设置强制分支保护，合并由组长审查；不能把“所有改动都有分支保护 / 都经 PR”作为事实。
 
 ### 7.1 分支记录
 
 | 分支 | 用途 | 来源 PR | 状态 |
 | --- | --- | --- | --- |
-| `main` | 稳定主线，始终保持可运行 | — | 受保护主线 |
+| `main` | 稳定主线，始终保持可运行 | — | 未设强制分支保护，由组长审查合并 |
 | `docs/complete-project-setup` | 补全缺失项目文件、更新五人分工与仓库地址 | [#1](https://github.com/wab123456/base-converter-demo/pull/1) | 已合并 |
 | `docs/team-info` | 填写五名成员真实姓名、学号与分工 | [#2](https://github.com/wab123456/base-converter-demo/pull/2) | 已合并 |
 | `docs/group-name` | 填写小组名称「2班12组」 | [#3](https://github.com/wab123456/base-converter-demo/pull/3) | 已合并 |
 | `feature/ui-enter-hint` | 在「开始转换」按钮下方添加 Enter 快捷键提示 | [#4](https://github.com/wab123456/base-converter-demo/pull/4) | 已合并 |
 | `docs/ai-log-ui-record` | 补全真实 AI 记录与界面任务原始证据 | [#5](https://github.com/wab123456/base-converter-demo/pull/5) | 已合并 |
 | `feature/core-tests` | 补充核心模块测试并完善注释 | [#6](https://github.com/wab123456/base-converter-demo/pull/6) | 已合并 |
+| `docs/final-records` | 更新测试数量为 53 项，补充分支与 PR 记录 | [#7](https://github.com/wab123456/base-converter-demo/pull/7) | 已合并 |
+| `fix/review-regressions` | 回退 PR #6 引入的输出回归；如实校正 AI 记录三与文档口径 | [#8](https://github.com/wab123456/base-converter-demo/pull/8) | 已合并 |
 
 ### 7.2 Pull Request 列表（均已合并到 `main`）
 
@@ -142,12 +145,15 @@ base-converter-demo/
 | [#4](https://github.com/wab123456/base-converter-demo/pull/4) | ui: 在开始转换按钮下方添加 Enter 快捷键提示 | `feature/ui-enter-hint` → `main` | ZWS122 | 2026-12-23 23:11 |
 | [#5](https://github.com/wab123456/base-converter-demo/pull/5) | docs: 补全真实 AI 记录与朱文硕界面任务原始证据 | `docs/ai-log-ui-record` → `main` | wab123456 | 2026-12-23 23:15 |
 | [#6](https://github.com/wab123456/base-converter-demo/pull/6) | 测试：补充核心模块测试并完善注释 | `feature/core-tests` → `main` | lyz071117 | 2026-12-29 02:58 |
+| [#7](https://github.com/wab123456/base-converter-demo/pull/7) | docs: 测试数量更新为 53 项并补全分支/PR/审查记录 | `docs/final-records` → `main` | shh-sun | 2026-12-30 21:06 |
+| [#8](https://github.com/wab123456/base-converter-demo/pull/8) | fix: 回退核心输出回归并如实校正验收与 AI 记录 | `fix/review-regressions` → `main` | wab123456 | 2026-12-30 |
 
-### 7.3 代码审查与合并冲突记录
+### 7.3 代码审查、集成回归与冲突演练状态
 
-- **冲突演练方案与留痕要求**：两位成员从同一 `main` 起点修改同一行、触发冲突后协商解决、回归测试并保留记录（冲突标记 / PR 讨论 / 解决提交）的步骤与证据清单，见 [docs/git-workflow.md](docs/git-workflow.md) 第六步「真实合并冲突演练」。
+- **冲突演练（尚未完成）**：两位成员从同一 `main` 起点修改同一行、触发冲突后协商解决、回归测试并保留记录（冲突标记 / PR 讨论 / 解决提交）的步骤与证据清单，见 [docs/git-workflow.md](docs/git-workflow.md) 第六步「真实合并冲突演练」。截至 2026-12-30，仓库尚无真实冲突解决提交或对应 PR 讨论；以上是**方案，不是完成记录**，需组长与朱文硕实际执行并补留痕。
 - **界面改动的审查与合并**：[PR #4](https://github.com/wab123456/base-converter-demo/pull/4) 由组长提交 Approve 审查意见后合并，合并提交 `b5273ed`；审查确认未改动保留给冲突演练的窗口标题行，分支代码测试全部通过。
-- **核心测试分支的集成回归**：[PR #6](https://github.com/wab123456/base-converter-demo/pull/6) 合并提交 `7f61fdf`，合并前 `python -m unittest discover -s tests -v` 为 **53 项全部通过**（43 项核心逻辑 + 10 项界面冒烟）。
+- **核心测试分支的集成复核与回归修复**：[PR #6](https://github.com/wab123456/base-converter-demo/pull/6) 合并提交 `7f61fdf`，虽然当时 53 项测试通过，但组长复核发现其中夹带了把规范结果 `0.1` 改成 `.1`、截断提示文案、弱化原测试等问题，且原测试期望被改为迎合实现。后续 [PR #8](https://github.com/wab123456/base-converter-demo/pull/8) 回退这些回归，保留 4 个有效新增测试并修正其期望值，恢复规范输出 `0.1` 与完整文案，全套仍为 53 项并通过。
+- **文档与 AI 记录的复核**：[PR #7](https://github.com/wab123456/base-converter-demo/pull/7) 的 53 项计数经复核无误（合并提交 `b4d06fb`）；其“所有改动均经 PR / 受保护主线 / 冲突记录”的表述不准确，已由 PR #8 校正。记录三现如实写明两次直接提交 `3890d96`、`a6a959d`，但原始 AI 输出仅有要点、缺逐字稿或截图，需成员后续补证。
 
 ## 八、提交前检查清单
 
@@ -155,8 +161,8 @@ base-converter-demo/
 - [ ] `Project_Requirements_and_Design.md` 已经过教师选题审核，并在第 11 节记录了真实意见与修改。
 - [ ] 每位成员都有真实的 `feature/*` 分支、提交记录和 PR；组长完成了至少一次正式的代码审查（Code Review）。
 - [ ] 真实发生并解决过一次合并冲突，保留了冲突标记 / PR 讨论 / 解决提交与测试通过记录。
-- [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果。
-- [ ] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过。
+- [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果（现有 3 则，其中记录三仅有 AI 回答要点，原始逐字稿/截图待张智杰补充）。
+- [x] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过（2026-12-30 复跑）。
 - [ ] 从远程 `main` 新克隆一份到干净目录，按本 README 的步骤重新启动并截图。
 - [ ] 开源协议、五人贡献者名单、README 运行截图已齐备（作业不要求提交 PPT 或视频）。
 
