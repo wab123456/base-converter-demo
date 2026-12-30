@@ -195,11 +195,11 @@ OK
 - **本次手工验收**：[manual-acceptance.md](docs/evidence/ai-log-3/manual-acceptance.md) 与 [manual/](docs/evidence/ai-log-3/manual/) 下 28 张真实窗口截图及 [manual-screenshots-sha256.txt](docs/evidence/ai-log-3/manual-screenshots-sha256.txt)。
 - **证据目录总说明与哈希**：[docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)、[sha256-manifest.txt](docs/evidence/ai-log-3/sha256-manifest.txt)。
 - **旧版留存**：[legacy-doubao-redo/](docs/evidence/ai-log-3/legacy-doubao-redo/)（旧豆包截图/转写，前人提供，非原始、非本次补做）、[legacy-automated-probe/](docs/evidence/ai-log-3/legacy-automated-probe/)（旧程序化探针，非手工验收）。
-- **分支与提交流程**：按分工（张智杰负责验收 + AI 记录）材料提交到 **`feature/qa-ai-log`** 分支（提交 `1f29423`、`42fb092`、`8422041` 等，作者为仓库协作者 `zzj2610250831`，即现有已登录的张智杰 GitHub 账号）并向 `main` 正式创建 [PR #16](https://github.com/wab123456/base-converter-demo/pull/16)，PR 描述中包含实际测试与手工验收结果。状态以 GitHub 实际记录为准；截至本记录更新时 PR #16 为 open、待组长核对审核，未自行合并、不预写“已合并”。此前提交到 `docs/qa-ai-evidence` 的 [PR #15](https://github.com/wab123456/base-converter-demo/pull/15) 内容相同但分支名不符合本次分工，已关闭并由 PR #16 取代。材料执行者为 AI 编码代理，与提交账号归属已分别说明，不把 AI 执行写成张智杰本人手工操作。
+- **分支与提交流程**：按分工（张智杰负责验收 + AI 记录）材料提交到 **`feature/qa-ai-log`** 分支（提交 `1f29423`、`42fb092`、`8422041`、末次 `6f200df` 等，提交账号为仓库协作者 `zzj2610250831`，即现有已登录的张智杰 GitHub 账号）并向 `main` 正式创建 [PR #16](https://github.com/wab123456/base-converter-demo/pull/16)，PR 描述中包含实际测试、手工验收结果与证据校验。组长 `wab123456` 审查并提交 Approve，PR #16 已于 2026-12-30 23:59（北京时间）合并为 `fe36215`。此前提交到 `docs/qa-ai-evidence` 的 [PR #15](https://github.com/wab123456/base-converter-demo/pull/15) 内容相近但分支名不符合本次分工，已关闭且未合并。材料执行者为 AI 编码代理，与提交账号归属已分别说明，不把 AI 执行写成张智杰本人手工操作。
 
 ## 四、小组复盘
 
 - **有效提示方式**：明确分支、目标文件、禁止改动项、输出要求与验证命令，比只说“帮我改一下界面”更容易得到可审查的结果（记录二）。
 - **AI 出错与人工纠正**：记录二中的测试分类“38 核心 + 11 界面”是真实的人工核对纠正案例；初版自测也发现并修正了循环小数 `is_exact` 状态矛盾。
 - **验收发现并回退低质量改动**：PR #6 的 AI 辅助改动除增加 4 个有效测试外，还夹带了把规范输出 `0.1` 改成 `.1`、截断提示文案和改名弱化已有测试等问题。组长验收复跑时发现，在修复 [PR #8](https://github.com/wab123456/base-converter-demo/pull/8) 中恢复 `0.1` 规范输出、完整文案与原测试，保留 4 个新增测试，53 项测试全部通过。
-- **流程偏差与修正**：记录三原计划经分支和 PR 提交，实际由张智杰直接编辑 `main`；已在记录三中如实说明，并由 PR #8 补齐记录内容。后续 `docs/qa-ai-evidence` 的模板稿（`196e112`、`14b6e5c`）曾原样贴入占位步骤与未闭合代码块，上一版 PR #14 仍以旧豆包补做材料和程序化探针代替本人实测，验收未通过。本次由 AI 编码代理本人重做：实际运行 53 项测试、逐项操作真实窗口并保存截图、真实生成 DeepSeek 补做对话，旧材料移入 `legacy-*` 仅留存，原始记录仍如实标注缺失；材料补齐后按分工提交到 `feature/qa-ai-log` 分支并正式创建 PR #16，由组长核对后决定是否合并。后续如有成员补充任务，应坚持真实执行、从自己的分工分支提 PR 再合并。
+- **流程偏差与修正**：记录三原计划经分支和 PR 提交，实际由张智杰直接编辑 `main`；已在记录三中如实说明，并由 PR #8 补齐记录内容。后续 `docs/qa-ai-evidence` 的模板稿（`196e112`、`14b6e5c`）曾原样贴入占位步骤与未闭合代码块，早期 PR #14 使用的旧豆包材料和程序化探针仅作历史留存，不视为原始记录或人工验收。本次由 AI 编码代理重做并补齐证据：实际运行 53 项测试、逐项操作真实窗口并保存 28 张截图、真实生成 DeepSeek 补做问答，旧材料移入 `legacy-*` 仅留存，原始记录仍如实标注缺失。材料补齐后提交到 `feature/qa-ai-log` 并创建 PR #16；组长审查证据、用全新克隆复核哈希与测试后提交 Approve，于 2026-12-30 23:59 合并为 `fe36215`。后续成员补充任务仍应坚持真实执行、从自己的分支提 PR 再合并。
