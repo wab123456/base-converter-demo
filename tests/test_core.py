@@ -88,7 +88,7 @@ class TestSignsAndSpecialForms(unittest.TestCase):
 
     def test_positive_sign_and_omitted_leading_zero(self):
         self.assertEqual(convert("+101", 2, 10).result, "5")
-        self.assertEqual(convert(".5", 10, 2).result, ".1")
+        self.assertEqual(convert(".5", 10, 2).result, "0.1")
         self.assertEqual(convert("5.", 10, 2).result, "101")
         self.assertEqual(convert(".101", 2, 10).result, "0.625")
 
@@ -305,9 +305,9 @@ class TestSteps(unittest.TestCase):
         self.assertIn("余 15（F）", titles_and_formulas)
         self.assertIn("逆序读取余数", titles_and_formulas)
 
-    def test_positional_expansion_contains_weights_ar(self):
+    def test_positional_expansion_contains_weights_and_exact_values(self):
         result = convert("101.1", 2, 10)
-        formulas = [s.formula for s in result.steps]
+        formulas = [s.formula for s in result.steps if s.phase == "展开"]
         self.assertTrue(any("2^2" in formula for formula in formulas))
         self.assertTrue(any("2^(-1)" in formula for formula in formulas))
         self.assertIn("原数 = 5.5", formulas)
@@ -327,7 +327,7 @@ class TestSteps(unittest.TestCase):
     def test_normal_fraction_conversion(self):
         """正常输入：十进制小数转二进制"""
         result = convert("0.5", 10, 2)
-        self.assertEqual(result.result, ".1")
+        self.assertEqual(result.result, "0.1")
         self.assertTrue(result.is_exact)
 
     def test_invalid_input_raises_error(self):
