@@ -105,47 +105,6 @@ AI 给出的代码差异原文见 [docs/evidence/ui-enter-hint/3-changes.md](doc
 - 测试命令：`python -m unittest discover -s tests -v`，49 项通过
 
 ## 三、记录三：测试验收与 AI 记录整理
-下面是可直接执行的补齐方案。核心原则：找不到原始记录，就如实写“原始记录缺失”，再补做一次真实对话；不要凭记忆重写一份，冒充当时的原始对话。
-1. 先从最新 main 建分支
-在项目根目录执行：
-git fetch origin
-git switch -c docs/qa-ai-evidence origin/main
-检查当前分支和文件：
-git branch --show-current
-ls
-建议先看一下记录三现在的内容：
-git show origin/main:AI_Prompts_Log.md
-2. 判断原始证据能否找回
-先检查这些位置：
-• 浏览器历史记录
-• 豆包对话历史
-• 聊天截图
-• 群聊记录
-• 之前提交或 PR 中的附件
-• docs/evidence/ 下已有文件
-如果能找到当时的完整提示词和回答，就保存到：
-docs/evidence/ai-log-3/
-├── original-prompt.txt
-├── original-response.md
-└── original-screenshot.png
-其中 original-prompt.txt 和 original-response.md 必须是复制出来的原始内容，不要润色。截图有几张就放几张，没有就不要建空文件。
-如果确实找不回，在记录三里明确写：
-原始记录状态：缺失。 目前未找到第三次对话的原始提示词、完整回答或截图，因此不进行事后补写。下面保留的是重新进行的一次真实对话，不作为原对话的逐字复原。
-3. 补做一次真实对话
-建议就用“审阅测试用例和验收清单”，与测试验收直接相关。可以把下面这段作为真实提示词发给我：
-请帮我审阅 base-converter-demo 的测试用例和手工验收清单。项目包含二、八、十、十六进制整数和小数转换，需要检查循环小数、精度终止、非法输入、Enter 快捷键和界面回放。请指出可能遗漏的测试场景，并给出手工验收步骤；不要直接修改代码。
-收到回答后，不要删改，完整保存：
-docs/evidence/ai-log-3/
-├── redo-prompt.txt
-├── redo-response.md
-└── redo-screenshot.png
-截图要能看到完整对话时间和双方内容。如果一张放不下，可以截多张，命名为：
-redo-screenshot-1.png
-redo-screenshot-2.png
-没有截图时，就只保存逐字稿，并写“截图未保存”，不要虚构图片路径。
-4. 更新记录三
-可以按下面的结构填写。
-## 三、记录三：测试验收
 
 ### 1. 背景与目标
 
