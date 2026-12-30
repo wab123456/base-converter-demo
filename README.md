@@ -113,12 +113,12 @@ base-converter-demo/
 | 张智杰 | 2610250831 | 测试与 AI 记录员 | 测试验收、手工验收；收集并整理 3 次真实 AI 记录 |
 | 孙航航 | 2610250626 | 文档与演示负责人 | 文档记录收尾、审核修改记录整理；准备课堂演示流程和讲解 |
 
-**协作要求**：每位成员至少拥有自己的 `feature/*` 分支、多条有意义的提交和至少一次 Pull Request；组长进行代码审查后合并。具体命令与冲突演练方案见 [docs/git-workflow.md](docs/git-workflow.md)。
+**协作要求与实际执行**：原则上每位成员从 `main` 创建自己的工作分支，通过至少一次 Pull Request 提交，由组长审查后合并。实际记录见第七节：功能分支使用 `feature/*`，文档与修复分支使用 `docs/*`、`fix/*`；仓库未设置强制分支保护，早期记录三曾有直接提交到 `main` 的偏差。具体命令与真实冲突演练记录见 [docs/git-workflow.md](docs/git-workflow.md)。
 
 ## 七、GitHub 仓库与协作记录
 
 - 远程仓库：[https://github.com/wab123456/base-converter-demo](https://github.com/wab123456/base-converter-demo)（公开仓库）
-- 主分支：`main`，始终保持可运行；功能改动经成员分支与 Pull Request 合并。**如实说明**：`AI_Prompts_Log.md` 记录三早期由张智杰通过 GitHub 网页直接提交到 `main`（`3890d96`、`a6a959d`），未经过分支或 PR；该偏差已写入 [AI_Prompts_Log.md](AI_Prompts_Log.md)，并由 PR #8 做文档校正。其后的记录三模板稿及上一版材料经 `docs/qa-ai-evidence` 分支 PR #14 合并，但上一版验收未通过；本次由 AI 编码代理本人重做并补齐真实证据后，按分工提交到 `feature/qa-ai-log` 分支（`1f29423`、`42fb092`、`8422041` 等）并正式创建 [PR #16](https://github.com/wab123456/base-converter-demo/pull/16)（open，待组长核对审核），不预写“已合并”；原 `docs/qa-ai-evidence` 的重复 PR #15 已关闭并由 PR #16 取代。
+- 主分支：`main`，始终保持可运行；功能改动经成员分支与 Pull Request 合并。**如实说明**：`AI_Prompts_Log.md` 记录三早期由张智杰通过 GitHub 网页直接提交到 `main`（`3890d96`、`a6a959d`），未经过分支或 PR；该偏差已写入 [AI_Prompts_Log.md](AI_Prompts_Log.md)，并由 PR #8 做文档校正。其后的记录三模板稿及早期材料经 `docs/qa-ai-evidence` 分支 [PR #14](https://github.com/wab123456/base-converter-demo/pull/14) 合并（`f38a697`）；该版经复核后由 [PR #16](https://github.com/wab123456/base-converter-demo/pull/16) 的完整材料替代。PR #16 由张智杰账号从 `feature/qa-ai-log` 分支提交（5 个提交，末次提交 `6f200df`），组长审查并 Approve，于 2026-12-30 23:59 合并为 `fe36215`；原 `docs/qa-ai-evidence` 的重复 PR #15 已关闭，未合并。
 - 分支保护状态：仓库当前未设置强制分支保护，合并由组长审查；不能把“所有改动都有分支保护 / 都经 PR”作为事实。
 
 ### 7.1 分支记录
@@ -135,7 +135,12 @@ base-converter-demo/
 | `docs/final-records` | 更新测试数量为 53 项，补充分支与 PR 记录 | [#7](https://github.com/wab123456/base-converter-demo/pull/7) | 已合并 |
 | `fix/review-regressions` | 回退 PR #6 引入的输出回归；如实校正 AI 记录三与文档口径 | [#8](https://github.com/wab123456/base-converter-demo/pull/8) | 已合并 |
 | `docs/teacher-approval` | 如实登记教师邮件选题审核结果与执行口径 | [#9](https://github.com/wab123456/base-converter-demo/pull/9) | 已合并 |
-| `feature/qa-ai-log` | 张智杰分工（验收 + AI 记录）：53 项测试、28 张手工验收截图、3 条真实 AI 记录与模板替换 | [#16](https://github.com/wab123456/base-converter-demo/pull/16) | open，待组长核对审核 |
+| `docs/teacher-record-date` | 区分教师审核登记日期与邮件原文时间 | [#10](https://github.com/wab123456/base-converter-demo/pull/10) | 已合并 |
+| `feature/title-wang` | 调整主窗口标题，体现计算机基础研讨定位 | [#11](https://github.com/wab123456/base-converter-demo/pull/11) | 已合并（冲突演练一方） |
+| `docs/teacher-email-evidence` | 根据邮件截图补全教师审核时间与凭证说明 | [#12](https://github.com/wab123456/base-converter-demo/pull/12) | 已合并 |
+| `feature/title-zhu` | 调整窗口标题突出小组标识；合并 `main` 时解决与 PR #11 的同行冲突 | [#13](https://github.com/wab123456/base-converter-demo/pull/13) | 已合并（冲突解决方） |
+| `docs/qa-ai-evidence` | 记录三早期归档版本（旧截图与程序化探针）；后由 PR #16 正式替代 | [#14](https://github.com/wab123456/base-converter-demo/pull/14) | 已合并（历史版本） |
+| `feature/qa-ai-log` | 张智杰分工（验收 + AI 记录）：补齐 53 项测试、28 张真实截图、补做问答与证据哈希 | [#16](https://github.com/wab123456/base-converter-demo/pull/16) | 已合并（组长已 Approve） |
 
 ### 7.2 Pull Request 列表（均已合并到 `main`）
 
@@ -150,27 +155,32 @@ base-converter-demo/
 | [#7](https://github.com/wab123456/base-converter-demo/pull/7) | docs: 测试数量更新为 53 项并补全分支/PR/审查记录 | `docs/final-records` → `main` | shh-sun | 2026-12-30 21:06 |
 | [#8](https://github.com/wab123456/base-converter-demo/pull/8) | fix: 回退核心输出回归并如实校正验收与 AI 记录 | `fix/review-regressions` → `main` | wab123456 | 2026-12-30 |
 | [#9](https://github.com/wab123456/base-converter-demo/pull/9) | docs: 如实登记教师邮件选题审核结果 | `docs/teacher-approval` → `main` | wab123456 | 2026-12-30 |
-| [#14](https://github.com/wab123456/base-converter-demo/pull/14) | docs: 完成记录三验收证据并校正AI记录（上一版，后经复核验收未通过） | `docs/qa-ai-evidence` → `main` | wab123456 | 2026-12-30 22:51 |
+| [#10](https://github.com/wab123456/base-converter-demo/pull/10) | docs: 区分教师审核登记日期与邮件原文 | `docs/teacher-record-date` → `main` | wab123456 | 2026-12-30 21:12 |
+| [#11](https://github.com/wab123456/base-converter-demo/pull/11) | ui: 调整窗口标题以体现计算机基础研讨定位 | `feature/title-wang` → `main` | wab123456 | 2026-12-30 21:41 |
+| [#12](https://github.com/wab123456/base-converter-demo/pull/12) | docs: 根据邮件截图补全教师审核时间与凭证说明 | `docs/teacher-email-evidence` → `main` | wab123456 | 2026-12-30 21:21 |
+| [#13](https://github.com/wab123456/base-converter-demo/pull/13) | ui: 调整窗口标题以突出小组标识（合并时解决冲突） | `feature/title-zhu` → `main` | ZWS122 | 2026-12-30 21:47 |
+| [#14](https://github.com/wab123456/base-converter-demo/pull/14) | docs: 完成记录三验收证据并校正 AI 记录（早期归档版本，后由 #16 替代） | `docs/qa-ai-evidence` → `main` | wab123456 | 2026-12-30 22:51 |
+| [#16](https://github.com/wab123456/base-converter-demo/pull/16) | docs: 完成验收与 AI 记录整理（feature/qa-ai-log） | `feature/qa-ai-log` → `main` | zzj2610250831 | 2026-12-30 23:59 |
 
-> 本次（2026-12-30 晚）按张智杰分工（验收 + AI 记录）由 AI 编码代理本人重做的记录三真实证据通过 **[PR #16](https://github.com/wab123456/base-converter-demo/pull/16)**（`feature/qa-ai-log` → `main`）提交，状态为 **open / 待组长核对审核**，尚未合并，故不列入上表“均已合并”记录；此前的重复 PR #15 已关闭并由 PR #16 取代。
+> 上表列出实际合并到 `main` 的 Pull Request；同一来源分支 `docs/qa-ai-evidence` 的重复 PR #15 已关闭、未合并，因此不在表中。PR #16 由组长 `wab123456` 提交 Approve 后合并，最终证据与校验结果见 [docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)。
 
 ### 7.3 代码审查、集成回归与冲突演练状态
 
-- **冲突演练（尚未完成）**：两位成员从同一 `main` 起点修改同一行、触发冲突后协商解决、回归测试并保留记录（冲突标记 / PR 讨论 / 解决提交）的步骤与证据清单，见 [docs/git-workflow.md](docs/git-workflow.md) 第六步「真实合并冲突演练」。截至 2026-12-30，仓库尚无真实冲突解决提交或对应 PR 讨论；以上是**方案，不是完成记录**，需组长与朱文硕实际执行并补留痕。
+- **冲突演练（已完成）**：[PR #11](https://github.com/wab123456/base-converter-demo/pull/11)（`feature/title-wang`，合并提交 `1173a2d`）与 [PR #13](https://github.com/wab123456/base-converter-demo/pull/13)（`feature/title-zhu`，原提交 `c686cbb`）分别从共同主线基线修改了 `src/ui.py` 的同一行 `self.root.title(...)`。朱文硕在功能分支中合入 `1173a2d`，于合并提交 `61e597c` 解决同文件同位置冲突，最终保留标题 `进位制转换可视化演示器 · 2班12组 计算机基础研讨`；PR #13 随后合并为 `697e64e`。可核验记录为真实提交父链（`61e597c` 的两个父提交为 `c686cbb` 与 `1173a2d`）、合并说明和最终代码；当时未另留冲突标记截图或 PR 讨论评论，不把未留存的材料写成已有。原演练方案见 [docs/git-workflow.md](docs/git-workflow.md) 第六步。
 - **界面改动的审查与合并**：[PR #4](https://github.com/wab123456/base-converter-demo/pull/4) 由组长提交 Approve 审查意见后合并，合并提交 `b5273ed`；审查确认未改动保留给冲突演练的窗口标题行，分支代码测试全部通过。
 - **核心测试分支的集成复核与回归修复**：[PR #6](https://github.com/wab123456/base-converter-demo/pull/6) 合并提交 `7f61fdf`，虽然当时 53 项测试通过，但组长复核发现其中夹带了把规范结果 `0.1` 改成 `.1`、截断提示文案、弱化原测试等问题，且原测试期望被改为迎合实现。后续 [PR #8](https://github.com/wab123456/base-converter-demo/pull/8) 回退这些回归，保留 4 个有效新增测试并修正其期望值，恢复规范输出 `0.1` 与完整文案，全套仍为 53 项并通过。
-- **文档与 AI 记录的复核**：[PR #7](https://github.com/wab123456/base-converter-demo/pull/7) 的 53 项计数经复核无误（合并提交 `b4d06fb`）；其“所有改动均经 PR / 受保护主线 / 冲突记录”的表述不准确，已由 PR #8 校正。记录三的原始第三次对话仍未找回，已如实标注“原始记录缺失”。上一版 [PR #14](https://github.com/wab123456/base-converter-demo/pull/14) 归档的是张智杰此前提供的豆包手机截图与程序化控件回调探针，不等同于原始记录，也不能代替本人逐项手工操作，验收未通过。2026-12-30 由本次任务的 AI 编码代理本人实际执行 `python -m unittest discover -s tests -v`（最新复跑 23:37:52–23:37:55：53 项通过，2.916 秒，退出码 0），并在 23:16–23:24 的真实 Tkinter 窗口逐项完成整数、小数与循环节、非法输入、Enter、步骤回放、调速与自动播放/暂停验收，留存 28 张真实截图；另在 DeepSeek 当前会话真实生成一份明确标为“补做”的问答。旧豆包材料与旧探针移至 `legacy-*` 仅作历史留存，详见 [AI_Prompts_Log.md](AI_Prompts_Log.md) 与 [docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)。本次重做材料与证据通过 [PR #16](https://github.com/wab123456/base-converter-demo/pull/16)（`feature/qa-ai-log` → `main`）提交（open，待组长核对后决定是否合并）。
+- **文档与 AI 记录的复核**：[PR #7](https://github.com/wab123456/base-converter-demo/pull/7) 的 53 项计数经复核无误（合并提交 `b4d06fb`）；其“所有改动均经 PR / 受保护主线 / 冲突记录”的表述不准确，已由 PR #8 校正。记录三的原始第三次对话仍未找回，已如实标注“原始记录缺失”。早期 [PR #14](https://github.com/wab123456/base-converter-demo/pull/14) 归档的是旧豆包手机截图与程序化控件回调探针，仅作历史留存，不视为原始记录或人工验收。其后由 AI 编码代理在本次任务中重做并补齐证据：实际执行 `python -m unittest discover -s tests -v`（23:37:52–23:37:55：53 项通过，2.916 秒，退出码 0），并在 23:16–23:24 的真实 Tkinter 窗口逐项完成整数、小数与循环节、非法输入、Enter、步骤回放、调速与自动播放/暂停验收，留存 28 张截图；另在 DeepSeek 当前会话真实生成一份明确标为“补做”的问答。这些操作由 AI 执行者完成，不冒充张智杰本人手工操作。材料经 [PR #16](https://github.com/wab123456/base-converter-demo/pull/16) 提交（最终提交 `6f200df`：为记录三证据目录固定文本 LF 换行并重算清单），组长用全新克隆复核 49/49 个证据文件哈希一致、53 项测试通过，于 23:59 提交 Approve 并合并为 `fe36215`。详见 [AI_Prompts_Log.md](AI_Prompts_Log.md) 与 [docs/evidence/ai-log-3/README.md](docs/evidence/ai-log-3/README.md)。
 
 ## 八、提交前检查清单
 
-- [ ] 已用真实姓名、学号、仓库地址替换所有 `[方括号]` 占位信息。
+- [x] 已用真实姓名、学号、仓库地址替换所有信息占位内容；README、设计文档与 AI 记录中无遗留待填项。
 - [x] `Project_Requirements_and_Design.md` 已经过教师选题审核：教师于 2026-12-24 19:11 通过 QQ 邮箱回复“可以”，第 11 节已按邮件截图如实记录原文与执行口径（原始邮件及截图由组长保存，含个人邮箱信息不放入公开仓库）。
-- [ ] 每位成员都有真实的 `feature/*` 分支、提交记录和 PR；组长完成了至少一次正式的代码审查（Code Review）。
-- [ ] 真实发生并解决过一次合并冲突，保留了冲突标记 / PR 讨论 / 解决提交与测试通过记录。
+- [x] 每位成员均有真实分支、提交记录和 PR，组长已完成代码复核与正式 Approve（如 PR #4、#16）；部分文档或修复分支使用 `docs/*`、`fix/*` 前缀，未强求全部叫 `feature/*`，详见 7.1。
+- [x] 真实发生并解决过一次合并冲突，保留解决提交 `61e597c` 与合并记录 `697e64e`；当时未另留冲突标记截图或 PR 评论，已在 7.3 如实注明。
 - [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果。现有 3 则中，记录一、二有原始材料；记录三的原始对话未找回，已如实写明“原始记录缺失”，并另行归档本次真实 DeepSeek 补做问答（明确标注补做、非原始）、本人实际运行测试输出与 28 张手工验收真实截图；不把补做材料当成原始记录，因此保留未勾选。
-- [x] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过（2026-12-30 23:37:52–23:37:55 本人实际复跑：`Ran 53 tests in 2.916s`，退出码 0，原始输出见 [docs/evidence/ai-log-3/unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)）。
-- [ ] 从远程 `main` 新克隆一份到干净目录，按本 README 的步骤重新启动并截图。
-- [ ] 开源协议、五人贡献者名单、README 运行截图已齐备（作业不要求提交 PPT 或视频）。
+- [x] 在最终代码上重新运行 `python -m unittest discover -s tests -v`，53 项全部通过：PR #16 的实跑记录为 `Ran 53 tests in 2.916s`、退出码 0（[unittest-output.txt](docs/evidence/ai-log-3/unittest-output.txt)）；组长另在合并后的 `main` `fe36215` 干净克隆中独立复跑，53 项全部通过。
+- [x] 已从远程 `main` `fe36215` 新克隆到独立目录，按 README 步骤启动真实 Tkinter 窗口并截图，见 [screenshots/final-verification-main.png](screenshots/final-verification-main.png)。
+- [x] MIT 开源协议、五人贡献者名单、README 运行截图均已齐备；作业不要求提交 PPT 或视频。
 
 ## 九、开源协议
 
