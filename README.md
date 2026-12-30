@@ -134,6 +134,7 @@ base-converter-demo/
 | `feature/core-tests` | 补充核心模块测试并完善注释 | [#6](https://github.com/wab123456/base-converter-demo/pull/6) | 已合并 |
 | `docs/final-records` | 更新测试数量为 53 项，补充分支与 PR 记录 | [#7](https://github.com/wab123456/base-converter-demo/pull/7) | 已合并 |
 | `fix/review-regressions` | 回退 PR #6 引入的输出回归；如实校正 AI 记录三与文档口径 | [#8](https://github.com/wab123456/base-converter-demo/pull/8) | 已合并 |
+| `docs/teacher-approval` | 如实登记教师邮件选题审核结果与执行口径 | [#9](https://github.com/wab123456/base-converter-demo/pull/9) | 已合并 |
 
 ### 7.2 Pull Request 列表（均已合并到 `main`）
 
@@ -147,6 +148,7 @@ base-converter-demo/
 | [#6](https://github.com/wab123456/base-converter-demo/pull/6) | 测试：补充核心模块测试并完善注释 | `feature/core-tests` → `main` | lyz071117 | 2026-12-29 02:58 |
 | [#7](https://github.com/wab123456/base-converter-demo/pull/7) | docs: 测试数量更新为 53 项并补全分支/PR/审查记录 | `docs/final-records` → `main` | shh-sun | 2026-12-30 21:06 |
 | [#8](https://github.com/wab123456/base-converter-demo/pull/8) | fix: 回退核心输出回归并如实校正验收与 AI 记录 | `fix/review-regressions` → `main` | wab123456 | 2026-12-30 |
+| [#9](https://github.com/wab123456/base-converter-demo/pull/9) | docs: 如实登记教师邮件选题审核结果 | `docs/teacher-approval` → `main` | wab123456 | 2026-12-30 |
 
 ### 7.3 代码审查、集成回归与冲突演练状态
 
@@ -158,7 +160,7 @@ base-converter-demo/
 ## 八、提交前检查清单
 
 - [ ] 已用真实姓名、学号、仓库地址替换所有 `[方括号]` 占位信息。
-- [ ] `Project_Requirements_and_Design.md` 已经过教师选题审核，并在第 11 节记录了真实意见与修改。
+- [x] `Project_Requirements_and_Design.md` 已经过教师选题审核：教师于 2026-12-30 邮件回复“可以”，第 11 节已如实记录原文与执行口径（原始邮件保存在组长邮箱）。
 - [ ] 每位成员都有真实的 `feature/*` 分支、提交记录和 PR；组长完成了至少一次正式的代码审查（Code Review）。
 - [ ] 真实发生并解决过一次合并冲突，保留了冲突标记 / PR 讨论 / 解决提交与测试通过记录。
 - [ ] `AI_Prompts_Log.md` 已填入至少 3 次真实对话：原始提示词、AI 原始输出、人工改动与验证结果（现有 3 则，其中记录三仅有 AI 回答要点，原始逐字稿/截图待张智杰补充）。
