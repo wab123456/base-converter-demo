@@ -1,0 +1,76 @@
+﻿# 记录三辅助验收：python docs/evidence/ai-log-3/interface-acceptance-probe.py
+# 时间：2026-12-30 22:50:03 +08:00（UTC+8）；程序化驱动真实 Tkinter 界面控件回调，不是人工鼠标点测
+
+== integer and base conversion ==
+10->2  input='0': result='0' note='整数 · 精确值' steps=4
+10->2  input='1': result='1' note='整数 · 精确值' steps=5
+10->2  input='255': result='11111111' note='整数 · 精确值' steps=12
+10->2  input='1024': result='10000000000' note='整数 · 精确值' steps=15
+10->16 input='18446744073709551615': result='FFFFFFFFFFFFFFFF' note='整数 · 精确值' steps=20
+10->2  input='-255': result='-11111111' note='整数 · 精确值' steps=12
+10->8  input='255': result='377' note='整数 · 精确值' steps=7
+10->16 input='255': result='FF' note='整数 · 精确值' steps=6
+16->2  input='FF': result='11111111' note='整数 · 精确值' steps=14
+ 8->2  input='17': result='1111' note='整数 · 精确值' steps=10
+16->10 input='1a': result='26' note='整数 · 精确值' steps=6
+16->10 input='1A': result='26' note='整数 · 精确值' steps=6
+16->2  input='A.8': result='1010.1' note='有限小数 · 精确值' steps=11
+16->2  input='a.8': result='1010.1' note='有限小数 · 精确值' steps=11
+== finite and repeating fractions ==
+10->2  input='0.5': result='0.1' note='有限小数 · 精确值' steps=5
+    status: exact=True truncated=False
+10->2  input='0.25': result='0.01' note='有限小数 · 精确值' steps=6
+    status: exact=True truncated=False
+10->2  input='0.1': result='0.0(0011)' note='循环小数 · 括号内为循环节' steps=9
+    status: exact=True truncated=False
+ 2->10 input='1011.101': result='11.625' note='有限小数 · 精确值' steps=11
+    status: exact=True truncated=False
+10->2  input='1.875': result='1.111' note='有限小数 · 精确值' steps=8
+    status: exact=True truncated=False
+10->2  input='-0.1': result='-0.0(0011)' note='循环小数 · 括号内为循环节' steps=9
+    status: exact=True truncated=False
+10->2  input='0.333333333333333333333333333333': result='0.010101010101…' note='截断显示 · 未四舍五入' steps=16
+    status: exact=False truncated=True
+== invalid / boundary inputs (binary -> decimal unless noted) ==
+ 2->10 input='': ERROR 请输入要转换的数字。
+ 2->10 input='-': ERROR 正负号后面还需要数字。
+ 2->10 input='.': ERROR 请输入完整的数字，例如 1011.101。
+10->2  input='12.3.4': ERROR 小数点只能出现一次。
+ 2->10 input='2': ERROR 字符“2”不是合法的 2 进制数字；2 进制可用字符为 0、1。
+ 2->10 input='abc': ERROR 字符“A”不是合法的 2 进制数字；2 进制可用字符为 0、1。
+ 8->10 input='8': ERROR 字符“8”不是合法的 8 进制数字；8 进制可用字符为 0、1、2、3、4、5、6、7。
+ 8->10 input='9': ERROR 字符“9”不是合法的 8 进制数字；8 进制可用字符为 0、1、2、3、4、5、6、7。
+16->10 input='G': ERROR 字符“G”不是合法的 16 进制数字；16 进制可用字符为 0–9、A–F。
+16->10 input='Z': ERROR 字符“Z”不是合法的 16 进制数字；16 进制可用字符为 0–9、A–F。
+10->2  input='中文': ERROR 字符“中”不是合法的 10 进制数字；10 进制可用字符为 0、1、2、3、4、5、6、7、8、9。
+ 2->10 input='10 1': ERROR 字符“ ”不是合法的 2 进制数字；2 进制可用字符为 0、1。
+== recovery after invalid input ==
+invalid: 字符“2”不是合法的 2 进制数字；2 进制可用字符为 0、1。 result_var= 输入有误 controls= {'prev_button': 'disabled', 'next_button': 'disabled', 'auto_button': 'disabled', 'reset_button': 'disabled', 'copy_button': 'disabled'}
+after edit: error_label_manager= ''
+after corrected convert: result= 5 error= ''
+== step navigation ==
+initial: idx=0; progress=步骤 01 / 11; prev=disabled; next=normal; auto=自动播放
+after next: idx=1; progress=步骤 02 / 11; prev=normal; next=normal; auto=自动播放
+after previous: idx=0; progress=步骤 01 / 11; prev=disabled; next=normal; auto=自动播放
+after jump last: idx=10; progress=步骤 11 / 11; prev=normal; next=disabled; auto=重新播放 current_phase= 结果 current_row_tags= ('current',)
+after reset: idx=0; progress=步骤 01 / 11; prev=disabled; next=normal; auto=自动播放
+== Enter key binding and button command ==
+after start button invoke: 5
+after Enter handler invoke: 7
+Enter binding: if {"[1885892512448_on_return_key %# %b %f %h %k %s %t %w %x %y %A %E %K %N %W %T %X %Y %D]" == "break"} break
+
+== auto-play pause/resume and speed ==
+speed default: 0.8 节奏 0.8 秒
+speed changed: 0.3 节奏 0.3 秒
+after starting: True 暂停播放
+after waiting: 1 True
+after pause: False 自动播放 index= 1
+after pause wait: index= 1 still_paused= True
+after resume: True 暂停播放 index= 1
+after resume wait: index= 2 advanced= True
+delay formula check: at 0.7 -> 700 ms; label= 节奏 0.7 秒
+== repeat conversion while auto-playing ==
+before reconvert: playing= True pending_job= True
+after reconvert: playing= False pending_job= False index= 0 result= 11.625
+== close and recreate the Tk application instance ==
+second instance: initial_result= 11.625 input= 1011.101 window_title= 进位制转换可视化演示器 · 2班12组 计算机基础研讨
